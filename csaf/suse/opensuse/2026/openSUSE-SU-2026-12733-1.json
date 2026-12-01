@@ -2081,7 +2081,7 @@
     ],
     "title": "kernel-devel-7.3.6-2.1 on GA media",
     "tracking": {
-      "current_release_date": "2026-12-01T09:36:06Z",
+      "current_release_date": "2026-12-01T16:13:41Z",
       "generator": {
         "date": "2026-11-30T00:00:00Z",
         "engine": {
@@ -2101,10 +2101,15 @@
           "date": "2026-12-01T09:36:06Z",
           "number": "2",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-01T16:13:41Z",
+          "number": "3",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -33204,7 +33209,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "In the Linux kernel, the following vulnerability has been resolved:\n\nsrcu: Add list_splice_init_srcu()\n\nlist_splice_init_rcu() makes a list look empty to new readers, waits for\nthe current ones with the given sync function, and only then links the\nentries into the new list. The sync function takes no argument, so it\ncan wait for RCU readers but not for the readers of an srcu_struct.\n\nPassing synchronize_rcu() for a list read under SRCU still builds, but\nleaves SRCU readers on the entries while the last one's next pointer is\nmoved onto the new list head. nvme_remove_namespaces() does this today.\n\nAdd list_splice_init_srcu(), which waits for the readers of the given\nsrcu_struct instead.",
+          "text": "This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
           "title": "CVE description"
         }
       ],
