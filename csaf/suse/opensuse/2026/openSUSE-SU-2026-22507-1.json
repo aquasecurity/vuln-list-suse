@@ -1,0 +1,2018 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "moderate"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for libsolv, libzypp, zypper",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for libsolv, libzypp, zypper fixes the following issues:\n\nSecurity issues fixed:\n\n- CVE-2026-104621,CVE-2026-104622: Multiple memory safety issues in libsolv parsers (bsc#1284786).\n- CVE-2026-104624: heap buffer over-read in APK v3 IDB parser (bsc#1284995).\n\nNon security issue fixed:\n\n- Allow searching for CVE-related patch without refreshing repositories (bsc#1275036).\n\nChanges for libsolv:\n\nUpdate to bump version to 0.7.41:\n\n- improved speed of repo_add_solv, should now be more that 20%\n faster in many cases\n- repo_add_solv hardening to catch corrupt solv files earlier\n- hardened apkv3 code [bsc#1284786] [bsc#1284995]\n [CVE-2026-104622] [CVE-2026-104624]\n- fixed repo_conda xml parsing [bsc#1284786] [CVE-2026-104621]\n- support pre-sizing of id hashes (pool_presize_idhashes,\n pool_get_idcounts solv_read_idcounts)\n- new POOL_FLAG_NOWHATPROVIDESSHRINK pool flag to disable\n shrinking if speed matters more then memory usage\n\nChanges for libzypp:\n\nUpdate to version 17.38.17 (35):\n\n- Fix hanging eventloop in case setupHandle fails.\n This may happen e.g. due to a failing curlSetupOption call as\n result of a miss configured option value.\n- zypp.conf: Add download.min_download_speed_time (60 sec) (fixes\n #751)\n\nChanges for zypper:\n\nUpdate to version 1.14.102:\n\n- list-patches: Show issue numbers that were not found\n (bsc#1275036, fixes #655)\n- Use RunCommand to execute the pager.\n- security: replace shell-based pager execution with execvp.\n- patch: Allow to select optional patches by category\n (bsc#1283249)\n Explicitly selecting optional patches by --category must imply\n --with-optional. Otherwise the without-optional default would\n sort out the requested patches.\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "openSUSE-Leap-16.0-2270",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/opensuse-su-2026_22507-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1275036",
+        "url": "https://bugzilla.suse.com/1275036"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1283249",
+        "url": "https://bugzilla.suse.com/1283249"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284786",
+        "url": "https://bugzilla.suse.com/1284786"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284995",
+        "url": "https://bugzilla.suse.com/1284995"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-104621 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-104621/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-104622 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-104622/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-104624 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-104624/"
+      }
+    ],
+    "title": "Security update for libsolv, libzypp, zypper",
+    "tracking": {
+      "current_release_date": "2026-12-08T17:00:14Z",
+      "generator": {
+        "date": "2026-12-04T18:24:14Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "openSUSE-SU-2026:22507-1",
+      "initial_release_date": "2026-12-04T18:24:14Z",
+      "revision_history": [
+        {
+          "date": "2026-12-04T18:24:14Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-08T17:00:14Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-demo@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel-static@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools-base@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv1-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "libsolv1-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "libsolv1-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv1@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-0:17.38.17-160000.1.1.aarch64",
+                "product": {
+                  "name": "libzypp-0:17.38.17-160000.1.1.aarch64",
+                  "product_id": "libzypp-0:17.38.17-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp@17.38.17-160000.1.1?arch=aarch64\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+                "product": {
+                  "name": "libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+                  "product_id": "libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel@17.38.17-160000.1.1?arch=aarch64\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+                "product": {
+                  "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+                  "product_id": "libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel-doc@17.38.17-160000.1.1?arch=aarch64\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "perl-solv-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "perl-solv-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "perl-solv-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/perl-solv@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "python313-solv-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "python313-solv-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "python313-solv-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/python313-solv@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "ruby-solv-0:0.7.41-160000.1.1.aarch64",
+                "product": {
+                  "name": "ruby-solv-0:0.7.41-160000.1.1.aarch64",
+                  "product_id": "ruby-solv-0:0.7.41-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/ruby-solv@0.7.41-160000.1.1?arch=aarch64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "zypper-0:1.14.102-160000.1.1.aarch64",
+                "product": {
+                  "name": "zypper-0:1.14.102-160000.1.1.aarch64",
+                  "product_id": "zypper-0:1.14.102-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper@1.14.102-160000.1.1?arch=aarch64\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+                "product": {
+                  "name": "zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+                  "product_id": "zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper-aptitude@1.14.102-160000.1.1?arch=noarch\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "zypper-log-0:1.14.102-160000.1.1.noarch",
+                "product": {
+                  "name": "zypper-log-0:1.14.102-160000.1.1.noarch",
+                  "product_id": "zypper-log-0:1.14.102-160000.1.1.noarch",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper-log@1.14.102-160000.1.1?arch=noarch\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "zypper-needs-restarting-0:1.14.102-160000.1.1.noarch",
+                "product": {
+                  "name": "zypper-needs-restarting-0:1.14.102-160000.1.1.noarch",
+                  "product_id": "zypper-needs-restarting-0:1.14.102-160000.1.1.noarch",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper-needs-restarting@1.14.102-160000.1.1?arch=noarch\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "noarch"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-demo@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel-static@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools-base@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv1-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libsolv1-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "libsolv1-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv1@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-0:17.38.17-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libzypp-0:17.38.17-160000.1.1.ppc64le",
+                  "product_id": "libzypp-0:17.38.17-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp@17.38.17-160000.1.1?arch=ppc64le\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+                  "product_id": "libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel@17.38.17-160000.1.1?arch=ppc64le\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+                "product": {
+                  "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+                  "product_id": "libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel-doc@17.38.17-160000.1.1?arch=ppc64le\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "perl-solv-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "perl-solv-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "perl-solv-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/perl-solv@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "python313-solv-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "python313-solv-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "python313-solv-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/python313-solv@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+                "product": {
+                  "name": "ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+                  "product_id": "ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/ruby-solv@0.7.41-160000.1.1?arch=ppc64le\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "zypper-0:1.14.102-160000.1.1.ppc64le",
+                "product": {
+                  "name": "zypper-0:1.14.102-160000.1.1.ppc64le",
+                  "product_id": "zypper-0:1.14.102-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper@1.14.102-160000.1.1?arch=ppc64le\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsolv-demo-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "libsolv-demo-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "libsolv-demo-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-demo@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "libsolv-devel-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "libsolv-devel-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel-static@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "libsolv-tools-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "libsolv-tools-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools-base@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv1-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "libsolv1-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "libsolv1-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv1@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-0:17.38.17-160000.1.1.s390x",
+                "product": {
+                  "name": "libzypp-0:17.38.17-160000.1.1.s390x",
+                  "product_id": "libzypp-0:17.38.17-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp@17.38.17-160000.1.1?arch=s390x\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-0:17.38.17-160000.1.1.s390x",
+                "product": {
+                  "name": "libzypp-devel-0:17.38.17-160000.1.1.s390x",
+                  "product_id": "libzypp-devel-0:17.38.17-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel@17.38.17-160000.1.1?arch=s390x\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+                "product": {
+                  "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+                  "product_id": "libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel-doc@17.38.17-160000.1.1?arch=s390x\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "perl-solv-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "perl-solv-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "perl-solv-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/perl-solv@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "python313-solv-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "python313-solv-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "python313-solv-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/python313-solv@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "ruby-solv-0:0.7.41-160000.1.1.s390x",
+                "product": {
+                  "name": "ruby-solv-0:0.7.41-160000.1.1.s390x",
+                  "product_id": "ruby-solv-0:0.7.41-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/ruby-solv@0.7.41-160000.1.1?arch=s390x\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "zypper-0:1.14.102-160000.1.1.s390x",
+                "product": {
+                  "name": "zypper-0:1.14.102-160000.1.1.s390x",
+                  "product_id": "zypper-0:1.14.102-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper@1.14.102-160000.1.1?arch=s390x\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-demo@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-devel-static@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv-tools-base@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsolv1-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "libsolv1-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "libsolv1-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsolv1@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-0:17.38.17-160000.1.1.x86_64",
+                "product": {
+                  "name": "libzypp-0:17.38.17-160000.1.1.x86_64",
+                  "product_id": "libzypp-0:17.38.17-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp@17.38.17-160000.1.1?arch=x86_64\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+                "product": {
+                  "name": "libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+                  "product_id": "libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel@17.38.17-160000.1.1?arch=x86_64\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+                "product": {
+                  "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+                  "product_id": "libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libzypp:17.38.17:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libzypp-devel-doc@17.38.17-160000.1.1?arch=x86_64\u0026upstream=libzypp-0:17.38.17-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "perl-solv-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "perl-solv-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "perl-solv-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/perl-solv@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "python313-solv-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "python313-solv-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "python313-solv-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/python313-solv@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "ruby-solv-0:0.7.41-160000.1.1.x86_64",
+                "product": {
+                  "name": "ruby-solv-0:0.7.41-160000.1.1.x86_64",
+                  "product_id": "ruby-solv-0:0.7.41-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:libsolv:0.7.41:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/ruby-solv@0.7.41-160000.1.1?arch=x86_64\u0026upstream=libsolv-0:0.7.41-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "zypper-0:1.14.102-160000.1.1.x86_64",
+                "product": {
+                  "name": "zypper-0:1.14.102-160000.1.1.x86_64",
+                  "product_id": "zypper-0:1.14.102-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opensuse:zypper:1.14.102:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/zypper@1.14.102-160000.1.1?arch=x86_64\u0026upstream=zypper-0:1.14.102-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "openSUSE Leap 16.0",
+                "product": {
+                  "name": "openSUSE Leap 16.0",
+                  "product_id": "openSUSE Leap 16.0"
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-demo-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-demo-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-demo-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "libsolv-demo-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-demo-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "libsolv-devel-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-static-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-static-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-devel-static-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "libsolv-tools-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-base-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-base-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv-tools-base-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv1-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "libsolv1-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv1-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "libsolv1-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv1-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "libsolv1-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsolv1-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "libsolv1-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-0:17.38.17-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64"
+        },
+        "product_reference": "libzypp-0:17.38.17-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-0:17.38.17-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le"
+        },
+        "product_reference": "libzypp-0:17.38.17-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-0:17.38.17-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x"
+        },
+        "product_reference": "libzypp-0:17.38.17-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-0:17.38.17-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64"
+        },
+        "product_reference": "libzypp-0:17.38.17-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-0:17.38.17-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64"
+        },
+        "product_reference": "libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-0:17.38.17-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le"
+        },
+        "product_reference": "libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-0:17.38.17-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x"
+        },
+        "product_reference": "libzypp-devel-0:17.38.17-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-0:17.38.17-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64"
+        },
+        "product_reference": "libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64"
+        },
+        "product_reference": "libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le"
+        },
+        "product_reference": "libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x"
+        },
+        "product_reference": "libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64"
+        },
+        "product_reference": "libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-solv-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "perl-solv-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-solv-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "perl-solv-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-solv-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "perl-solv-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-solv-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "perl-solv-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "python313-solv-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "python313-solv-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "python313-solv-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "python313-solv-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "python313-solv-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "python313-solv-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "python313-solv-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "python313-solv-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "ruby-solv-0:0.7.41-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64"
+        },
+        "product_reference": "ruby-solv-0:0.7.41-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "ruby-solv-0:0.7.41-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le"
+        },
+        "product_reference": "ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "ruby-solv-0:0.7.41-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x"
+        },
+        "product_reference": "ruby-solv-0:0.7.41-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "ruby-solv-0:0.7.41-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64"
+        },
+        "product_reference": "ruby-solv-0:0.7.41-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-0:1.14.102-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64"
+        },
+        "product_reference": "zypper-0:1.14.102-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-0:1.14.102-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le"
+        },
+        "product_reference": "zypper-0:1.14.102-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-0:1.14.102-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x"
+        },
+        "product_reference": "zypper-0:1.14.102-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-0:1.14.102-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64"
+        },
+        "product_reference": "zypper-0:1.14.102-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-aptitude-0:1.14.102-160000.1.1.noarch as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch"
+        },
+        "product_reference": "zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-log-0:1.14.102-160000.1.1.noarch as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch"
+        },
+        "product_reference": "zypper-log-0:1.14.102-160000.1.1.noarch",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "zypper-needs-restarting-0:1.14.102-160000.1.1.noarch as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+        },
+        "product_reference": "zypper-needs-restarting-0:1.14.102-160000.1.1.noarch",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-104621",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-104621"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "unknown",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+          "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+          "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-104621",
+          "url": "https://www.suse.com/security/cve/CVE-2026-104621"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1277145 for CVE-2026-104621",
+          "url": "https://bugzilla.suse.com/1277145"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284786 for CVE-2026-104621",
+          "url": "https://bugzilla.suse.com/1284786"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 5.5,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-04T18:24:14Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-104621"
+    },
+    {
+      "cve": "CVE-2026-104622",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-104622"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "unknown",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+          "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+          "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-104622",
+          "url": "https://www.suse.com/security/cve/CVE-2026-104622"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1277145 for CVE-2026-104622",
+          "url": "https://bugzilla.suse.com/1277145"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284786 for CVE-2026-104622",
+          "url": "https://bugzilla.suse.com/1284786"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 4.4,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L",
+            "version": "3.1"
+          },
+          "products": [
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-04T18:24:14Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-104622"
+    },
+    {
+      "cve": "CVE-2026-104624",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-104624"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "unknown",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+          "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+          "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+          "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+          "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+          "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+          "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-104624",
+          "url": "https://www.suse.com/security/cve/CVE-2026-104624"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284995 for CVE-2026-104624",
+          "url": "https://bugzilla.suse.com/1284995"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 6.1,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-demo-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-devel-static-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv-tools-base-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libsolv1-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.s390x",
+            "openSUSE Leap 16.0:libzypp-devel-doc-0:17.38.17-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:perl-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:python313-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.s390x",
+            "openSUSE Leap 16.0:ruby-solv-0:0.7.41-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.aarch64",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.ppc64le",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.s390x",
+            "openSUSE Leap 16.0:zypper-0:1.14.102-160000.1.1.x86_64",
+            "openSUSE Leap 16.0:zypper-aptitude-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-log-0:1.14.102-160000.1.1.noarch",
+            "openSUSE Leap 16.0:zypper-needs-restarting-0:1.14.102-160000.1.1.noarch"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-04T18:24:14Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-104624"
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "moderate"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for systemd",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for systemd fixes the following issues:\n\nSecurity issue fixed:\n\n- DoS via unprivileged IPC to various components (bsc#1267647).\n\nNon security issues fixed:\n\n- Soft reboot did not restart user services with default.target (bsc#1262305).\n- systemd: RestrictRealtime= can be bypassed with sched_setattr() (bsc#1285434).\n- systemd: seccomp filters comparing int syscall arguments can be bypassed by setting bits above bit 31 (bsc#1284982).\n\nChanges for systemd:\n\nImport commit 78dcc49bbc3306098382c0b729bfe19b25fbfca3\n\n- 78dcc49bbc seccomp: also refuse sched_setattr() in RestrictRealtime= (bsc#1285434)\n- 7f122a448c nspawn: mask socket() arguments to 32 bits in the NETLINK_AUDIT filter (bsc#1284982)\n- 89dadbbdfd seccomp: mask setns() nstype to 32 bits in RestrictNamespaces= (bsc#1284982)\n- 571b5e6025 seccomp: mask socket() domain to 32 bits in RestrictAddressFamilies= (bsc#1284982)\n\nImport commit 260e668bfa1cbb2b3e854010e6d547671386e731\n\n- 7929bda677 dbus: limit the number of env variables to something reasonable, vol. 3 (bsc#1267647 GHSA-3jgj-3phh-hx5j)\n- 986a4f3e64 resolve: limit the number NTAs to something sensible (bsc#1267647 GHSA-3jgj-3phh-hx5j)\n- 7377ef00f6 resolve: enforce the search domain limit earlier (bsc#1267647 GHSA-3jgj-3phh-hx5j)\n- c23a2bafb2 dbus: limit the number of env variables to something reasonable, vol. 2 (bsc#1267647 GHSA-3jgj-3phh-hx5j)\n- 778a5918bd dbus-manager: limit the number of states/patterns per query (bsc#1267647 GHSA-3jgj-3phh-hx5j)\n- 9e82e68b0a sd-json: limit the number of env variables to something reasonable (bsc#1267647 GHSA-3jgj-3phh-hx5j)\n- 8b8c1e7052 logind: keep lingering users at startup-time GC (bsc#1262305)\n- 9f9012281c oomd: reject invalid arguments early (bsc#1267644 GHSA-652q-wxr6-h5j6)\n\nFor a complete list of changes, visit:\n https://github.com/openSUSE/systemd/compare/58e5d2e21e4b75b473717dfc0ec54396177da6c1...260e668bfa1cbb2b3e854010e6d547671386e731\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-SLE-Micro-6.1-817",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_25131-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:25131-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202625131-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:25131-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202625131-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1262305",
+        "url": "https://bugzilla.suse.com/1262305"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1267644",
+        "url": "https://bugzilla.suse.com/1267644"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1267647",
+        "url": "https://bugzilla.suse.com/1267647"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284982",
+        "url": "https://bugzilla.suse.com/1284982"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1285434",
+        "url": "https://bugzilla.suse.com/1285434"
+      }
+    ],
+    "title": "Security update for systemd",
+    "tracking": {
+      "current_release_date": "2026-12-09T10:34:34Z",
+      "generator": {
+        "date": "2026-12-04T17:22:56Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:25131-1",
+      "initial_release_date": "2026-12-04T17:22:56Z",
+      "revision_history": [
+        {
+          "date": "2026-12-04T17:22:56Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-09T10:34:34Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsystemd0-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "libsystemd0-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "libsystemd0-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsystemd0@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libudev1-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "libudev1-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "libudev1-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libudev1@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "systemd-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "systemd-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-container-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "systemd-container-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "systemd-container-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-container@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "systemd-coredump-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-coredump@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "systemd-experimental-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-experimental@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-journal-remote@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-portable-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "systemd-portable-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "systemd-portable-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-portable@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "udev-0:254.27-slfo.1.1_6.1.aarch64",
+                "product": {
+                  "name": "udev-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_id": "udev-0:254.27-slfo.1.1_6.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/udev@254.27-slfo.1.1_6.1?arch=aarch64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsystemd0-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "libsystemd0-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "libsystemd0-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsystemd0@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libudev1-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "libudev1-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "libudev1-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libudev1@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-container-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-container-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-container-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-container@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-coredump-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-coredump@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-experimental-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-experimental@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-journal-remote@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-portable-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-portable-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-portable-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-portable@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-sysvcompat-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "systemd-sysvcompat-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "systemd-sysvcompat-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-sysvcompat@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "udev-0:254.27-slfo.1.1_6.1.ppc64le",
+                "product": {
+                  "name": "udev-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_id": "udev-0:254.27-slfo.1.1_6.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/udev@254.27-slfo.1.1_6.1?arch=ppc64le\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsystemd0-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "libsystemd0-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "libsystemd0-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsystemd0@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libudev1-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "libudev1-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "libudev1-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libudev1@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "systemd-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "systemd-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-container-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "systemd-container-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "systemd-container-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-container@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "systemd-coredump-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-coredump@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "systemd-experimental-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-experimental@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-journal-remote@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-portable-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "systemd-portable-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "systemd-portable-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-portable@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "udev-0:254.27-slfo.1.1_6.1.s390x",
+                "product": {
+                  "name": "udev-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_id": "udev-0:254.27-slfo.1.1_6.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/udev@254.27-slfo.1.1_6.1?arch=s390x\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsystemd0-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "libsystemd0-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "libsystemd0-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsystemd0@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libudev1-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "libudev1-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "libudev1-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libudev1@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "systemd-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "systemd-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-container-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "systemd-container-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "systemd-container-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-container@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "systemd-coredump-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-coredump@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "systemd-experimental-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-experimental@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-journal-remote@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "systemd-portable-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "systemd-portable-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "systemd-portable-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/systemd-portable@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "udev-0:254.27-slfo.1.1_6.1.x86_64",
+                "product": {
+                  "name": "udev-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_id": "udev-0:254.27-slfo.1.1_6.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:freedesktop:systemd:254.27:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/udev@254.27-slfo.1.1_6.1?arch=x86_64\u0026upstream=systemd-0:254.27-slfo.1.1_6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Micro 6.1",
+                "product": {
+                  "name": "SUSE Linux Micro 6.1",
+                  "product_id": "SUSE Linux Micro 6.1",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sl-micro:6.1"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsystemd0-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libsystemd0-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "libsystemd0-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsystemd0-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libsystemd0-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "libsystemd0-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsystemd0-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libsystemd0-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "libsystemd0-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsystemd0-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libsystemd0-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "libsystemd0-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libudev1-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libudev1-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "libudev1-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libudev1-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libudev1-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "libudev1-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libudev1-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libudev1-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "libudev1-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libudev1-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:libudev1-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "libudev1-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "systemd-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "systemd-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "systemd-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-container-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-container-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "systemd-container-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-container-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-container-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-container-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-container-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-container-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "systemd-container-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-container-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-container-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "systemd-container-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-coredump-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "systemd-coredump-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-coredump-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-coredump-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-coredump-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "systemd-coredump-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-coredump-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-coredump-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "systemd-coredump-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-experimental-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "systemd-experimental-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-experimental-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-experimental-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-experimental-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "systemd-experimental-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-experimental-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-experimental-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "systemd-experimental-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-journal-remote-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-journal-remote-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-journal-remote-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-journal-remote-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "systemd-journal-remote-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-portable-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-portable-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "systemd-portable-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-portable-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-portable-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-portable-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-portable-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-portable-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "systemd-portable-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-portable-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-portable-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "systemd-portable-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "systemd-sysvcompat-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:systemd-sysvcompat-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "systemd-sysvcompat-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "udev-0:254.27-slfo.1.1_6.1.aarch64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:udev-0:254.27-slfo.1.1_6.1.aarch64"
+        },
+        "product_reference": "udev-0:254.27-slfo.1.1_6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "udev-0:254.27-slfo.1.1_6.1.ppc64le as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:udev-0:254.27-slfo.1.1_6.1.ppc64le"
+        },
+        "product_reference": "udev-0:254.27-slfo.1.1_6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "udev-0:254.27-slfo.1.1_6.1.s390x as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:udev-0:254.27-slfo.1.1_6.1.s390x"
+        },
+        "product_reference": "udev-0:254.27-slfo.1.1_6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "udev-0:254.27-slfo.1.1_6.1.x86_64 as component of SUSE Linux Micro 6.1",
+          "product_id": "SUSE Linux Micro 6.1:udev-0:254.27-slfo.1.1_6.1.x86_64"
+        },
+        "product_reference": "udev-0:254.27-slfo.1.1_6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.1"
+      }
+    ]
+  }
+}
