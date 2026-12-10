@@ -441,7 +441,7 @@
     ],
     "title": "Security update for nodejs24",
     "tracking": {
-      "current_release_date": "2026-12-09T10:40:01Z",
+      "current_release_date": "2026-12-10T10:02:02Z",
       "generator": {
         "date": "2026-12-05T10:47:35Z",
         "engine": {
@@ -461,10 +461,15 @@
           "date": "2026-12-09T10:40:01Z",
           "number": "2",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-10T10:02:02Z",
+          "number": "3",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -3495,7 +3500,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "A Permission Model bypass in Node.js lets code write a heap snapshot outside the directories granted by --allow-fs-write. v8.setHeapSnapshotNearHeapLimit() registers a callback that writes a .heapsnapshot file into --diagnostic-dir, or the current working directory by default, when the V8 heap approaches its limit. The destination is resolved only when the callback fires, and Environment::HeapSnapshotNearHeapLimitCallback() wrote the file without checking it against the filesystem write grants, so a permission check done when the callback was registered no longer applied if the destination changed afterwards, for example after process.chdir(). Code running under the Permission Model can therefore make Node.js write a snapshot of the complete JavaScript heap, including any secrets held in memory, to a location it was not granted write access to. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
           "title": "CVE description"
         }
       ],
