@@ -406,7 +406,7 @@
     ],
     "title": "Security update 5.2.1 for Multi-Linux Manager Server",
     "tracking": {
-      "current_release_date": "2026-11-13T11:03:08Z",
+      "current_release_date": "2026-12-11T10:45:17Z",
       "generator": {
         "date": "2026-10-08T08:02:34Z",
         "engine": {
@@ -436,10 +436,15 @@
           "date": "2026-11-13T11:03:08Z",
           "number": "4",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-11T10:45:17Z",
+          "number": "5",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "4"
+      "version": "5"
     }
   },
   "product_tree": {
@@ -3908,6 +3913,11 @@
           "category": "external",
           "summary": "SUSE Bug 1266474 for CVE-2026-39821",
           "url": "https://bugzilla.suse.com/1266474"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1294616 for CVE-2026-39821",
+          "url": "https://bugzilla.suse.com/1294616"
         }
       ],
       "remediations": [
@@ -4142,7 +4152,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "Uyuni is an open-source systems management and configuration platform. Prior to 4.3.92-0, 5.1.28-0, and 5.2.19-0, the public formula.setFormulasOfGroup and formula.getCombinedFormulaDataByServerIds methods exposed through /rpc/api require a session key but omit the object-level organization and permission checks used by sibling formula methods. In java/core/src/main/java/com/redhat/rhn/frontend/xmlrpc/formula/FormulaHandler.java, formula.setFormulasOfGroup accepts an unscoped server-group identifier and can change another organization formula assignments and trigger a pillar refresh for its managed systems. FormulaManager.getCombinedFormulaDataForSystems resolves supplied server identifiers without per-system authorization, allowing formula and Salt pillar data that may contain secrets to be returned across organization boundaries. This issue is fixed in versions 4.3.92-0, 5.1.28-0, and 5.2.19-0.",
           "title": "CVE description"
         }
       ],
@@ -4371,7 +4381,7 @@
         {
           "category": "impact",
           "date": "2026-10-08T08:02:34Z",
-          "details": "moderate"
+          "details": "important"
         }
       ],
       "title": "CVE-2026-63007"
@@ -4387,7 +4397,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "Uyuni is an open-source systems management and configuration platform. Prior to 4.3.92-0, 5.1.28-0, and 5.2.19-0, the POST /manager/upload/image endpoint in java/core/src/main/java/com/suse/manager/webui/controllers/ImageUploadController.java concatenates the raw multipart filename returned by item.getName() with the organization-scoped path from OSImageStoreUtils.getOSImageStorePathForOrg() without basename validation or canonical containment. An authenticated user can supply traversal components that remain absolute and pass the existing absolute-path check, causing the operating system to resolve the destination outside the intended organization image directory. This permits attacker-controlled file writes subject to the Salt service account permissions, which can overwrite web-served, configuration, or data files and may enable code execution when a writable destination is later interpreted. This issue is fixed in versions 4.3.92-0, 5.1.28-0, and 5.2.19-0.",
           "title": "CVE description"
         }
       ],
@@ -4611,7 +4621,7 @@
         {
           "category": "impact",
           "date": "2026-10-08T08:02:34Z",
-          "details": "moderate"
+          "details": "important"
         }
       ],
       "title": "CVE-2026-63009"
