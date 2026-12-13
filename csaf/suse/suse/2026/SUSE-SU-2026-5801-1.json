@@ -1,0 +1,719 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "important"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for objenesis",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for objenesis fixes the following issue:\n\n- CVE-2026-116486: type confusion allows code in one class loader to substitute objects into another by exploiting\n  instantiator caching keyed on class name (bsc#1287836).\n\nChanges for objenesis:\n\n- Update to upstream version 3.6\n  * Build on Java 26\n  * Fix a caching issue when objenesis is on a parent class loader\n  * Bump actions/checkout from 7.0.0 to 7.0.1\n  * Bump actions/github-script from 8 to 9\n  * Bump actions/setup-java from 5.5.0 to 5.6.0\n  * Bump byte-buddy from 1.18.10 to 1.18.11\n  * Bump central-publishing-maven-plugin from 0.10.0 to 0.11.0\n  * Bump license-maven-plugin from 4.6 to 5.1.1\n  * Bump maven-compiler-plugin from 3.14.1 to 3.15.0\n  * Bump maven-enforcer-plugin from 3.6.2 to 3.6.3\n  * Bump maven-jar-plugin from 3.5.0 to 3.5.1\n  * Bump maven-resources-plugin from 3.4.0 to 3.5.0\n  * Bump maven-shade-plugin from 3.6.1 to 3.6.2\n  * Bump maven-site-plugin from 3.21.0 to 3.22.0\n  * Bump maven-surefire-plugin from 3.5.5 to 3.5.6\n  * Bump modernizer-maven-plugin from 3.4.0 to 3.5.0\n  * Bump spotbugs-maven-plugin from 4.10.2.0 to 4.10.3.0\n- Update to upstream version 3.5\n  * Prepare module-test for next development iteration\n  * Typo fix in tutorial.html\n  * Bump actions/checkout from 4.1.4 to 6.0.2\n  * Bump actions/github-script from 6 to 8\n  * Bump actions/setup-java from 4.2.1 to 5.2.0\n  * Bump byte-buddy from 1.14.14 to 1.18.3\n  * Bump exec-maven-plugin from 3.2.0 to 3.6.3\n  * Bump junit-bom from 5.10.2 to 5.13.4\n  * Bump license-maven-plugin from 4.3 to 4.6\n  * Bump maven-artifact-plugin from 3.5.1 to 3.6.1\n  * Bump maven-assembly-plugin from 3.7.1 to 3.8.0\n  * Bump maven-clean-plugin from 3.3.2 to 3.5.0\n  * Bump maven-compiler-plugin from 3.13.0 to 3.14.1\n  * Bump maven-deploy-plugin from 3.1.2 to 3.1.4\n  * Bump maven-enforcer-plugin from 3.4.1 to 3.6.2\n  * Bump maven-gpg-plugin from 3.2.4 to 3.2.8\n  * Bump maven-install-plugin from 3.1.2 to 3.1.4\n  * Bump maven-jar-plugin from 3.4.1 to 3.5.0\n  * Bump maven-javadoc-plugin from 3.6.3 to 3.12.0\n  * Bump maven-pmd-plugin from 3.22.0 to 3.28.0\n  * Bump maven-project-info-reports-plugin from 3.5.0 to 3.9.0\n  * Bump maven-release-plugin from 3.0.1 to 3.3.1\n  * Bump maven-remote-resources-plugin from 3.2.0 to 3.3.0\n  * Bump maven-resources-plugin from 3.3.1 to 3.4.0\n  * Bump maven-shade-plugin from 3.5.3 to 3.6.1\n  * Bump maven-site-plugin from 3.12.1 to 3.21.0\n  * Bump maven-source-plugin from 3.3.1 to 3.4.0\n  * Bump maven-surefire-plugin from 3.2.5 to 3.5.4\n  * Bump maven-war-plugin from 3.4.0 to 3.5.1\n  * Bump modernizer-maven-plugin from 2.8.0 to 3.2.0\n  * Bump nexus-staging-maven-plugin from 1.6.13 to 1.7.0\n  * Bump spotbugs-maven-plugin from 4.8.4.0 to 4.9.8.2\n  * Bump versions-maven-plugin from 2.16.2 to 2.20.1\n- Update to upstream version 3.4\n  * Trivial Markdown fix.\n  * Set permissions for ci.yml\n  * Reference actions by commit SHA\n  * Bump actions/checkout from 3 to 4.1.4\n  * Bump actions/setup-java from 3.13.0 to 4.2.1\n  * Bump byte-buddy from 1.12.12 to 1.14.14\n  * Bump exec-maven-plugin from 3.1.0 to 3.2.0\n  * Bump jmh.version from 1.35 to 1.37\n  * Bump junit-jupiter from 5.9.2 to 5.10.2\n  * Bump junit5.version from 5.9.0 to 5.9.2\n  * Bump license-maven-plugin from 4.1 to 4.3\n  * Bump logback-classic from 1.2.11 to 1.4.6\n  * Bump maven-artifact-plugin from 3.4.1 to 3.5.1\n  * Bump maven-assembly-plugin from 3.4.2 to 3.7.1\n  * Bump maven-bundle-plugin from 5.1.7 to 5.1.9\n  * Bump maven-clean-plugin from 3.2.0 to 3.3.2\n  * Bump maven-compiler-plugin from 3.10.1 to 3.13.0\n  * Bump maven-deploy-plugin from 3.0.0 to 3.1.2\n  * Bump maven-enforcer-plugin from 3.1.0 to 3.4.1\n  * Bump maven-gpg-plugin from 3.0.1 to 3.2.4\n  * Bump maven-install-plugin from 3.0.1 to 3.1.2\n  * Bump maven-jar-plugin from 3.2.2 to 3.4.1\n  * Bump maven-javadoc-plugin from 3.4.0 to 3.6.3\n  * Bump maven-pmd-plugin from 3.17.0 to 3.22.0\n  * Bump maven-project-info-reports-plugin from 3.4.0 to 3.5.0\n  * Bump maven-release-plugin from 3.0.0-M6 to 3.0.1\n  * Bump maven-remote-resources-plugin from 3.0.0 to 3.2.0\n  * Bump maven-resources-plugin from 3.3.0 to 3.3.1\n  * Bump maven-shade-plugin from 3.3.0 to 3.5.3\n  * Bump maven-site-plugin from 3.12.0 to 3.12.1\n  * Bump maven-source-plugin from 3.2.1 to 3.3.1\n  * Bump maven-surefire-plugin from 3.0.0-M7 to 3.2.5\n  * Bump maven-war-plugin from 3.3.2 to 3.4.0\n  * Bump modernizer-maven-plugin from 2.4.0 to 2.8.0\n  * Bump spotbugs-maven-plugin from 4.7.1.1 to 4.8.4.0\n  * Bump versions-maven-plugin from 2.11.0 to 2.16.2\n  * Bump wagon-ssh-external from 3.5.2 to 3.5.3\n- Use SOURCE_DATE_EPOCH for reproducible jar mtime\n- Update to upstream version 3.3\n  * org.objenesis:objenesis-test missing in Maven Central (#85)\n  * added instructions for running Android TCK for Windows users (#84)\n  * Copyright and Owner is missing in license (#83)\n- Update to upstream version 3.2\n  * Add Dependencies Manifest Entry (#81)\n  * Objenesis can't be compiled on Android SDK \u003c 26 (#79)\n  * PercClassLoader misspelled in pom.xml (#76)\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-2026-5801,SUSE-SLE-Module-Development-Tools-15-SP7-2026-5801,SUSE-SLE-Product-HPC-15-SP4-ESPOS-2026-5801,SUSE-SLE-Product-HPC-15-SP4-LTSS-2026-5801,SUSE-SLE-Product-HPC-15-SP5-ESPOS-2026-5801,SUSE-SLE-Product-HPC-15-SP5-LTSS-2026-5801,SUSE-SLE-Product-SLES-15-SP4-LTSS-2026-5801,SUSE-SLE-Product-SLES-15-SP5-LTSS-2026-5801,SUSE-SLE-Product-SLES-15-SP6-LTSS-2026-5801,SUSE-SLE-Product-SLES_SAP-15-SP4-2026-5801,SUSE-SLE-Product-SLES_SAP-15-SP5-2026-5801,SUSE-SLE-Product-SLES_SAP-15-SP6-2026-5801",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_5801-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:5801-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20265801-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:5801-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20265801-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1287836",
+        "url": "https://bugzilla.suse.com/1287836"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-116486 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-116486/"
+      }
+    ],
+    "title": "Security update for objenesis",
+    "tracking": {
+      "current_release_date": "2026-12-12T09:58:29Z",
+      "generator": {
+        "date": "2026-12-11T13:34:47Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:5801-1",
+      "initial_release_date": "2026-12-11T13:34:47Z",
+      "revision_history": [
+        {
+          "date": "2026-12-11T13:34:47Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-12T09:58:29Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "objenesis-0:3.6-150200.3.7.1.noarch",
+                "product": {
+                  "name": "objenesis-0:3.6-150200.3.7.1.noarch",
+                  "product_id": "objenesis-0:3.6-150200.3.7.1.noarch",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/objenesis@3.6-150200.3.7.1?arch=noarch\u0026upstream=objenesis-0:3.6-150200.3.7.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "objenesis-javadoc-0:3.6-150200.3.7.1.noarch",
+                "product": {
+                  "name": "objenesis-javadoc-0:3.6-150200.3.7.1.noarch",
+                  "product_id": "objenesis-javadoc-0:3.6-150200.3.7.1.noarch",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/objenesis-javadoc@3.6-150200.3.7.1?arch=noarch\u0026upstream=objenesis-0:3.6-150200.3.7.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "noarch"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Development Tools 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Development Tools 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Module for Development Tools 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-development-tools:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Desktop 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Desktop 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Desktop 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sled:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 25.4",
+                "product": {
+                  "name": "Open Enterprise Server 25.4",
+                  "product_id": "Open Enterprise Server 25.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell\\,inc:OES:25.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-espos:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-ltss:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-espos:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-ltss:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP4-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP4-LTSS",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP4-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles-ltss:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 23.4",
+                "product": {
+                  "name": "Open Enterprise Server 23.4",
+                  "product_id": "Open Enterprise Server 23.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell\\,inc:OES:23.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 24.4",
+                "product": {
+                  "name": "Open Enterprise Server 24.4",
+                  "product_id": "Open Enterprise Server 24.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell\\,inc:OES:24.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles-ltss:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles-ltss:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp6"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Module for Development Tools 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Development Tools 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Development Tools 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Module for Development Tools 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Module for Development Tools 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Module for Development Tools 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Module for Development Tools 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "Open Enterprise Server 23.4:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "Open Enterprise Server 24.4:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6-LTSS:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "objenesis-0:3.6-150200.3.7.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch"
+        },
+        "product_reference": "objenesis-0:3.6-150200.3.7.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-116486",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-116486"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Objenesis before 3.6 contains a type confusion vulnerability that allows code in one class loader to substitute objects into another by exploiting instantiator caching keyed on class name. When a shared ObjenesisStd instance caches instantiators by clazz.getName() in ObjenesisBase.getInstantiatorOf(), same-named classes collide, causing newInstance() to return wrong-class objects and ClassCastException failures.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 23.4:objenesis-0:3.6-150200.3.7.1.noarch",
+          "Open Enterprise Server 24.4:objenesis-0:3.6-150200.3.7.1.noarch",
+          "Open Enterprise Server 25.4:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Desktop 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Module for Development Tools 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP6-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-116486",
+          "url": "https://www.suse.com/security/cve/CVE-2026-116486"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1287836 for CVE-2026-116486",
+          "url": "https://bugzilla.suse.com/1287836"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 23.4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "Open Enterprise Server 24.4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "Open Enterprise Server 25.4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Desktop 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Module for Development Tools 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 23.4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "Open Enterprise Server 24.4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "Open Enterprise Server 25.4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Desktop 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Module for Development Tools 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:objenesis-0:3.6-150200.3.7.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:objenesis-0:3.6-150200.3.7.1.noarch"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-11T13:34:47Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-116486"
+    }
+  ]
+}

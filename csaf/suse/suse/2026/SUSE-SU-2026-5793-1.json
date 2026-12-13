@@ -1,0 +1,2380 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "important"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for google-extension-manager",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for google-extension-manager fixes the following issues:\n\n- CVE-2026-97032: golang.org/x/net/http2: HTTP/2 server crash due to HPACK encoder race (bsc#1287488).\n- CVE-2026-116585,CVE-2026-116586,CVE-2026-116587: github.com/go-jose/go-jose/v4: multiple security issues in\n  github.com/go-jose/go-jose before 4.1.6 (bsc#1288342).\n\nChanges for google-extension-manager:\n\n- Update to version 20261116.00 (bsc#1289676):\n  * Prevent secondary NIC dhclient instances from overwriting guest DNS.\n  * Move guest agent binary paths into per-OS source files.\n  * Skip empty netplan drop-in writes and support Debian 12+ prefix.\n  * Move the FQDN hostname lookup into per-OS hostname source files.\n  * Treat systemd-networkd configuring state as managed in IsManaging.\n  * Move plugin manager OS-specific checks into per-OS source files.\n  * Split config logging on the ini writer's own line break.\n  * Refuse Windows account changes on Active Directory domain controllers.\n  * Move the core plugin config file path into per-OS source files.\n  * Send PLUGIN_CONFIG_REMOVE only when a plugin removal is requested.\n  * Fix data races in guest agent plugin manager.\n  * Reject path traversal and symlink entries in UnpackTargzFile.\n  * Fix the MDS mTLS credentials directory permissions on Linux.\n  * Add Network Telemetry Agent which collects diagnostic information which can be used to debug networking issues.\n- Update to version 20261105.00:\n  * Add Network Telemetry Agent which collects diagnostic information\n    which can be used to debug networking issues.\n- Update to version 20261022.00:\n  * Update Go toolchain and module dependencies, this also updates\n    golang.org/x/net to v0.61.0 (bsc#1287488, CVE-2026-97032)\n  * Reduce Linux snapshot service gRPC keepalive interval and add\n    post-snapshot failsafe watchdog\n  * Implement support for `InstanceSetup.NetworkEnabled` flag in the core plugin.\n  * Support extracting ISV versions from discovered process fields.\n- From version 20261015.00:\n  * Ensure OS Login configuration on disk is rolled back on startup when\n    OS Login is disabled in metadata, even if the boot disk or image\n    previously had OS Login enabled.\n  * Add `remove_state` field to `StopRequest` and deprecate `cleanup`.\n  * Update Guest Telemetry Extension to version 1.2 bringing several\n    security improvements.\n  * Avoid storing plugin state if the plugin is a local plugin, and clean up\n    existing state files for local plugins.\n  * [MWLID] Don't return an error on `GetStatus` if `lastError` is not nil.\n  * [MWLID] Initialize `galog`.\n  * Fix TestCheckExpiredKey to use valid OpenSSH authorized key format\n  * Force network configuration reload when another manager rolls back state.\n  * Update go mod dependencies.\n  * Update incorrect comments. Remove redundant check.\n  * Support falling back to stderr for version command output.\n  * Update protoc generated header comments to v7.36.0.\n  * Respect both the `disable-address-manager` metadata key and the `disable`\n    configuration flag under the `AddressManager` section of the configuration file.\n  * Exactly match the legacy implementation of the `sshd_config` for OS Login.\n  * Only log 'No local plugins to install' if there are actually no plugins.\n  * Respect the `sysprep-specialize` configuration flag in the `MetadataScripts`\n    section of the configuration file.\n  * No public description\n  * Fix order-dependent tests.\n  * Update env vars to support separate intervals for scan and report\n  * Update command arguments for disabled shells.\n  * Ensure USE_DISCOVERED_PROCESS_PATH commands run as the discovered process user.\n  * When cleaning up `NetworkManager` network configuration files, use `os.Remove`\n    instead of `os.RemoveAll`\n  * Update guest_telemetry_extension to version 1.1.\n  * Avoid writing the private PEM key if MDS returns empty content for the endpoint.\n  * Refresh credentials when the identity UUID is changed, and defer the next timed\n    refresh.\n  * Skip core plugin installation if it doesn't exist.\n  * Ignore requests from ACS for uninstalling local plugins, and all requests for\n    the core plugin.\n  * Refactor workloadcertrefresh late-loaded module into an independent extension.\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-2026-5793,SUSE-SLE-Module-Public-Cloud-15-SP4-2026-5793,SUSE-SLE-Module-Public-Cloud-15-SP5-2026-5793,SUSE-SLE-Module-Public-Cloud-15-SP6-2026-5793,SUSE-SLE-Module-Public-Cloud-15-SP7-2026-5793",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_5793-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:5793-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20265793-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:5793-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20265793-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1287488",
+        "url": "https://bugzilla.suse.com/1287488"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1288342",
+        "url": "https://bugzilla.suse.com/1288342"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1289676",
+        "url": "https://bugzilla.suse.com/1289676"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-116585 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-116585/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-116586 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-116586/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-116587 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-116587/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-97032 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-97032/"
+      }
+    ],
+    "title": "Security update for google-extension-manager",
+    "tracking": {
+      "current_release_date": "2026-12-12T09:58:18Z",
+      "generator": {
+        "date": "2026-12-11T13:27:36Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:5793-1",
+      "initial_release_date": "2026-12-11T13:27:36Z",
+      "revision_history": [
+        {
+          "date": "2026-12-11T13:27:36Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-12T09:58:18Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+                "product": {
+                  "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+                  "product_id": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/google-extension-manager@20261116.00-150400.9.6.1?arch=aarch64\u0026upstream=google-extension-manager-0:20261116.00-150400.9.6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "google-extension-manager-0:20261116.00-150400.9.6.1.i586",
+                "product": {
+                  "name": "google-extension-manager-0:20261116.00-150400.9.6.1.i586",
+                  "product_id": "google-extension-manager-0:20261116.00-150400.9.6.1.i586",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/google-extension-manager@20261116.00-150400.9.6.1?arch=i586\u0026upstream=google-extension-manager-0:20261116.00-150400.9.6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "i586"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+                "product": {
+                  "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+                  "product_id": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/google-extension-manager@20261116.00-150400.9.6.1?arch=ppc64le\u0026upstream=google-extension-manager-0:20261116.00-150400.9.6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+                "product": {
+                  "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+                  "product_id": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/google-extension-manager@20261116.00-150400.9.6.1?arch=s390x\u0026upstream=google-extension-manager-0:20261116.00-150400.9.6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+                "product": {
+                  "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+                  "product_id": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/google-extension-manager@20261116.00-150400.9.6.1?arch=x86_64\u0026upstream=google-extension-manager-0:20261116.00-150400.9.6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-public-cloud:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Manager Server 4.3",
+                "product": {
+                  "name": "SUSE Manager Server 4.3",
+                  "product_id": "SUSE Manager Server 4.3",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:suse-manager-server:4.3"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Manager Proxy 4.3",
+                "product": {
+                  "name": "SUSE Manager Proxy 4.3",
+                  "product_id": "SUSE Manager Proxy 4.3",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:suse-manager-proxy:4.3"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Manager Retail Branch Server 4.3",
+                "product": {
+                  "name": "SUSE Manager Retail Branch Server 4.3",
+                  "product_id": "SUSE Manager Retail Branch Server 4.3",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:suse-manager-retail-branch-server:4.3"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 23.4",
+                "product": {
+                  "name": "Open Enterprise Server 23.4",
+                  "product_id": "Open Enterprise Server 23.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell\\,inc:OES:23.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 24.4",
+                "product": {
+                  "name": "Open Enterprise Server 24.4",
+                  "product_id": "Open Enterprise Server 24.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell\\,inc:OES:24.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-public-cloud:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-public-cloud:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-public-cloud:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 25.4",
+                "product": {
+                  "name": "Open Enterprise Server 25.4",
+                  "product_id": "Open Enterprise Server 25.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell\\,inc:OES:25.4"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Manager Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Manager Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Manager Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Manager Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Manager Proxy 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Manager Proxy 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Manager Proxy 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Manager Proxy 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Manager Retail Branch Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Manager Retail Branch Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Manager Retail Branch Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Manager Retail Branch Server 4.3"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP4",
+          "product_id": "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP5",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP6",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Public Cloud 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64 as component of SUSE Linux Enterprise Module for Public Cloud 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        },
+        "product_reference": "google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-116585",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-116585"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, decrypting untrusted JWE ciphertext with A128CBC-HS256, A192CBC-HS384, or A256CBC-HS512 can pass an empty ciphertext buffer to CBC-HMAC unpadding. Insufficient validation allows the empty buffer to be indexed, causing a panic and denial of service. Applications that decrypt attacker-controlled ciphertext with one of these content-encryption algorithms are affected. This issue is fixed in version 4.1.5.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-116585",
+          "url": "https://www.suse.com/security/cve/CVE-2026-116585"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1288260 for CVE-2026-116585",
+          "url": "https://bugzilla.suse.com/1288260"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-11T13:27:36Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-116585"
+    },
+    {
+      "cve": "CVE-2026-116586",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-116586"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.5, parsing attacker-controlled JSON through go-jose allows deeply nested arrays or objects to exceed Go's stack limit. The resulting stack overflow crashes the application and permits denial of service in applications that parse untrusted JSON through go-jose. This issue is fixed in version 4.1.5.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-116586",
+          "url": "https://www.suse.com/security/cve/CVE-2026-116586"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1288260 for CVE-2026-116586",
+          "url": "https://bugzilla.suse.com/1288260"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-11T13:27:36Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-116586"
+    },
+    {
+      "cve": "CVE-2026-116587",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-116587"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Go JOSE provides an implementation of the Javascript Object Signing and Encryption set of standards in Go, including support for JSON Web Encryption (JWE), JSON Web Signature (JWS), and JSON Web Token (JWT) standards. Prior to 4.1.6, go-jose parses attacker-controlled RSA modulus and prime values from JWKs without enforcing size and consistency bounds before passing them to crypto/rsa.PrivateKey.Validate. On Go 1.24 and later, crafted large or degenerate RSA parameters can make that validation consume cubic CPU time, allowing remote denial of service in applications that parse JWKs from untrusted sources. This issue is fixed in version 4.1.6.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-116587",
+          "url": "https://www.suse.com/security/cve/CVE-2026-116587"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1288260 for CVE-2026-116587",
+          "url": "https://bugzilla.suse.com/1288260"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-11T13:27:36Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-116587"
+    },
+    {
+      "cve": "CVE-2026-97032",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-97032"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "HTTP/2 servers could end up crashing due to inadvertently modifying its HPACK encoder concurrently. This happens because the server modifies the HPACK encoder from two goroutines without synchronization: one uses the encoder to encode a HEADERS frame as part of a response sent to a client and the other modifies the encoder's table size when handling a SETTINGS frame containing SETTINGS_HEADER_TABLE_SIZE that a client sends. A malicious client can repeatedly send a request while changing the header table size to crash the server.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+          "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-97032",
+          "url": "https://www.suse.com/security/cve/CVE-2026-97032"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284780 for CVE-2026-97032",
+          "url": "https://bugzilla.suse.com/1284780"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1286108 for CVE-2026-97032",
+          "url": "https://bugzilla.suse.com/1286108"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 5.9,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 23.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 24.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "Open Enterprise Server 25.4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Module for Public Cloud 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Proxy 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Retail Branch Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.aarch64",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.ppc64le",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.s390x",
+            "SUSE Manager Server 4.3:google-extension-manager-0:20261116.00-150400.9.6.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-11T13:27:36Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-97032"
+    }
+  ]
+}
