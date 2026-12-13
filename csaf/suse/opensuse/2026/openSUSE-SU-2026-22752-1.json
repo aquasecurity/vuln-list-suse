@@ -1,0 +1,422 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "important"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for openCryptoki",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for openCryptoki fixes the following issues:\n\n- C_Sign / C_SignFinal with an HMAC mechanism write the full MAC past an undersized output buffer and return CKR_OK\n  (bsc#1290846).\n- C_UnwrapKey ignores CKA_SENSITIVE and CKA_EXTRACTABLE from the template; unwrapped keys are always non-sensitive and\n  extractable (bsc#1290843).\n- Heap buffer overflow and over-read in CKM_AES_CBC_PAD, CKM_DES3_CBC_PAD and CKM_DES_CBC_PAD decryption (bsc#1290844).\n- Heap buffer overflow in the Soft token's CKM_AES_KEY_WRAP_KWP decryption and unwrap (bsc#1290845).\n- Soft token AES-CTR ignores the nonce and repeats keystream when ulCounterBits \u003c 128 (bsc#1290848).\n- Unchecked rng_generate(): DES/3DES key generation, object keys and PIN salts use uninitialized memory when the RNG\n  fails (bsc#1290847).\n\nChanges for openCryptoki:\n\nUpgrade openCryptoki to version 3.28 (jsc#PED-14609):\n\n * EP11: Add support for CKM_IBM_ETH_DERIVE mechanism for Ethereum 2.0 key derivation.\n * EP11: Fix Edwards/Montgomery mechanisms reporting (EP11 version dependent).\n * CCA: Enable SHA3 mechanisms for Linux on x64/Power/AIX only if the respective access control points (ACPs) are set.\n * ICSF: Introduce a FIPS-compliant token data store format.\n * PKCSICSF: Fix token initialization in regards of the specified SO pin.\n * PKCSICSF: Add support for changing the RACF password.\n * COMMON: Remove dependency on liblber for BER encoding; refactor BER primitive encoding/decoding and public key\n encoding functions.\n * TOOLS: Add an ICSF mock server that simulates ICSF for integration testing.\n * Remove non-existent configure option --enable-pkcscca_migrate and pass\n --enable-pkcsep11_session / --disable-pkcsep11_session appropriately.\n * Remove obsolete configure flag --enable-locks (transactional memory dropped).\n * Drop obsolete BuildRequires: libitm1.\n * Add BuildRequires: autoconf, autoconf-archive, automake (required for bootstrap.sh).\n * Scope BuildRequires: libudev-devel to s390/s390x where netlink AP monitoring is supported.\n * Clean up openCryptoki-devel Requires: drop internal token build dependencies\n (openldap2-devel, trousers-devel, libica-devel) and ensure openCryptoki base dependency is set.\n * Remove obsolete and unused SysV init script openCryptoki.pkcsslotd (Source1).\n * Fix CRLF line terminators in misc/opencryptoki.pc.in with dos2unix.\n * Ensure full Immutable OS compatibility: use %{_tmpfilesdir} consistently,\n clean up buildroot runtime directories (/var/lock, /run), and preserve systemd drop-in.\n * Update package summary and description to PKCS#11 v3.0 and modern crypto adapters.\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "openSUSE-Leap-16.0-2330",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/opensuse-su-2026_22752-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1289971",
+        "url": "https://bugzilla.suse.com/1289971"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290843",
+        "url": "https://bugzilla.suse.com/1290843"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290844",
+        "url": "https://bugzilla.suse.com/1290844"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290845",
+        "url": "https://bugzilla.suse.com/1290845"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290846",
+        "url": "https://bugzilla.suse.com/1290846"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290847",
+        "url": "https://bugzilla.suse.com/1290847"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290848",
+        "url": "https://bugzilla.suse.com/1290848"
+      }
+    ],
+    "title": "Security update for openCryptoki",
+    "tracking": {
+      "current_release_date": "2026-12-13T09:07:18Z",
+      "generator": {
+        "date": "2026-12-10T11:35:24Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "openSUSE-SU-2026:22752-1",
+      "initial_release_date": "2026-12-10T11:35:24Z",
+      "revision_history": [
+        {
+          "date": "2026-12-10T11:35:24Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-13T09:07:18Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openCryptoki-0:3.28.0-160000.1.1.aarch64",
+                "product": {
+                  "name": "openCryptoki-0:3.28.0-160000.1.1.aarch64",
+                  "product_id": "openCryptoki-0:3.28.0-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki@3.28.0-160000.1.1?arch=aarch64\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.aarch64",
+                "product": {
+                  "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.aarch64",
+                  "product_id": "openCryptoki-64bit-0:3.28.0-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-64bit@3.28.0-160000.1.1?arch=aarch64\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-devel-0:3.28.0-160000.1.1.aarch64",
+                "product": {
+                  "name": "openCryptoki-devel-0:3.28.0-160000.1.1.aarch64",
+                  "product_id": "openCryptoki-devel-0:3.28.0-160000.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-devel@3.28.0-160000.1.1?arch=aarch64\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openCryptoki-0:3.28.0-160000.1.1.ppc64le",
+                "product": {
+                  "name": "openCryptoki-0:3.28.0-160000.1.1.ppc64le",
+                  "product_id": "openCryptoki-0:3.28.0-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki@3.28.0-160000.1.1?arch=ppc64le\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.ppc64le",
+                "product": {
+                  "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.ppc64le",
+                  "product_id": "openCryptoki-64bit-0:3.28.0-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-64bit@3.28.0-160000.1.1?arch=ppc64le\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-devel-0:3.28.0-160000.1.1.ppc64le",
+                "product": {
+                  "name": "openCryptoki-devel-0:3.28.0-160000.1.1.ppc64le",
+                  "product_id": "openCryptoki-devel-0:3.28.0-160000.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-devel@3.28.0-160000.1.1?arch=ppc64le\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openCryptoki-0:3.28.0-160000.1.1.s390x",
+                "product": {
+                  "name": "openCryptoki-0:3.28.0-160000.1.1.s390x",
+                  "product_id": "openCryptoki-0:3.28.0-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki@3.28.0-160000.1.1?arch=s390x\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.s390x",
+                "product": {
+                  "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.s390x",
+                  "product_id": "openCryptoki-64bit-0:3.28.0-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-64bit@3.28.0-160000.1.1?arch=s390x\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-devel-0:3.28.0-160000.1.1.s390x",
+                "product": {
+                  "name": "openCryptoki-devel-0:3.28.0-160000.1.1.s390x",
+                  "product_id": "openCryptoki-devel-0:3.28.0-160000.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-devel@3.28.0-160000.1.1?arch=s390x\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openCryptoki-0:3.28.0-160000.1.1.x86_64",
+                "product": {
+                  "name": "openCryptoki-0:3.28.0-160000.1.1.x86_64",
+                  "product_id": "openCryptoki-0:3.28.0-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki@3.28.0-160000.1.1?arch=x86_64\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.x86_64",
+                "product": {
+                  "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.x86_64",
+                  "product_id": "openCryptoki-64bit-0:3.28.0-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-64bit@3.28.0-160000.1.1?arch=x86_64\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openCryptoki-devel-0:3.28.0-160000.1.1.x86_64",
+                "product": {
+                  "name": "openCryptoki-devel-0:3.28.0-160000.1.1.x86_64",
+                  "product_id": "openCryptoki-devel-0:3.28.0-160000.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:opencryptoki_project:opencryptoki:3.28.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openCryptoki-devel@3.28.0-160000.1.1?arch=x86_64\u0026upstream=openCryptoki-0:3.28.0-160000.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "openSUSE Leap 16.0",
+                "product": {
+                  "name": "openSUSE Leap 16.0",
+                  "product_id": "openSUSE Leap 16.0"
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-0:3.28.0-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-0:3.28.0-160000.1.1.aarch64"
+        },
+        "product_reference": "openCryptoki-0:3.28.0-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-0:3.28.0-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-0:3.28.0-160000.1.1.ppc64le"
+        },
+        "product_reference": "openCryptoki-0:3.28.0-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-0:3.28.0-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-0:3.28.0-160000.1.1.s390x"
+        },
+        "product_reference": "openCryptoki-0:3.28.0-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-0:3.28.0-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-0:3.28.0-160000.1.1.x86_64"
+        },
+        "product_reference": "openCryptoki-0:3.28.0-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-64bit-0:3.28.0-160000.1.1.aarch64"
+        },
+        "product_reference": "openCryptoki-64bit-0:3.28.0-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-64bit-0:3.28.0-160000.1.1.ppc64le"
+        },
+        "product_reference": "openCryptoki-64bit-0:3.28.0-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-64bit-0:3.28.0-160000.1.1.s390x"
+        },
+        "product_reference": "openCryptoki-64bit-0:3.28.0-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-64bit-0:3.28.0-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-64bit-0:3.28.0-160000.1.1.x86_64"
+        },
+        "product_reference": "openCryptoki-64bit-0:3.28.0-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-devel-0:3.28.0-160000.1.1.aarch64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-devel-0:3.28.0-160000.1.1.aarch64"
+        },
+        "product_reference": "openCryptoki-devel-0:3.28.0-160000.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-devel-0:3.28.0-160000.1.1.ppc64le as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-devel-0:3.28.0-160000.1.1.ppc64le"
+        },
+        "product_reference": "openCryptoki-devel-0:3.28.0-160000.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-devel-0:3.28.0-160000.1.1.s390x as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-devel-0:3.28.0-160000.1.1.s390x"
+        },
+        "product_reference": "openCryptoki-devel-0:3.28.0-160000.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openCryptoki-devel-0:3.28.0-160000.1.1.x86_64 as component of openSUSE Leap 16.0",
+          "product_id": "openSUSE Leap 16.0:openCryptoki-devel-0:3.28.0-160000.1.1.x86_64"
+        },
+        "product_reference": "openCryptoki-devel-0:3.28.0-160000.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.0"
+      }
+    ]
+  }
+}
