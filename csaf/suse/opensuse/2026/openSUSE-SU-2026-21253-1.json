@@ -96,7 +96,7 @@
     ],
     "title": "Security update for qemu",
     "tracking": {
-      "current_release_date": "2026-12-12T10:02:10Z",
+      "current_release_date": "2026-12-15T11:00:00Z",
       "generator": {
         "date": "2026-07-07T17:20:48Z",
         "engine": {
@@ -136,10 +136,15 @@
           "date": "2026-12-12T10:02:10Z",
           "number": "6",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-15T11:00:00Z",
+          "number": "7",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "6"
+      "version": "7"
     }
   },
   "product_tree": {
@@ -4902,7 +4907,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "A use-after-free was found in QEMU's virtio-9p (VirtFS) implementation. The v9fs_co_readdir_many function dispatches directory reading to a worker thread without holding the rename lock, allowing a concurrent rename operation to free and reassign the path buffer while the worker is still using it. A malicious guest could exploit this flaw to cause a denial of service or potentially disclose host filesystem metadata.",
           "title": "CVE description"
         }
       ],

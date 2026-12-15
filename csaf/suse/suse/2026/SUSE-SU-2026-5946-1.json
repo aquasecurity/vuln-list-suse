@@ -1,0 +1,2028 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "moderate"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for openssl-3",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for openssl-3 fixes the following issues:\n\n- CVE-2026-88822: QUIC may allow uninitialized stack data to leak into the received address which is used as the\n  destination for outgoing packets (bsc#1289820).\n- CVE-2026-88823: AES-GCM-SIV implementation treats a zero-length AAD update as a reset instead of leaving AAD\n  unchanged, impacting message authentication (bsc#1289569).\n\nChanges for openssl-3:\n\n- Only hard-wire the JITTER seed source in FIPS mode. Since the update\n to 3.5.0, libcrypto used jitterentropy to seed the DRBG of every\n process, which added tens of milliseconds of CPU time to each\n short-lived process such as sshd. Outside of FIPS mode, the [random]\n seed setting is honored again and defaults to SEED-SRC (getrandom).\n The FIPS provider and FIPS mode keep using JITTER (bsc#1284384).\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-2026-5946,SUSE-SLE-Module-Basesystem-15-SP7-2026-5946",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_5946-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:5946-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20265946-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:5946-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20265946-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284384",
+        "url": "https://bugzilla.suse.com/1284384"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1289569",
+        "url": "https://bugzilla.suse.com/1289569"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1289820",
+        "url": "https://bugzilla.suse.com/1289820"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-88822 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-88822/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-88823 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-88823/"
+      }
+    ],
+    "title": "Security update for openssl-3",
+    "tracking": {
+      "current_release_date": "2026-12-15T10:55:34Z",
+      "generator": {
+        "date": "2026-12-14T10:12:19Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:5946-1",
+      "initial_release_date": "2026-12-14T10:12:19Z",
+      "revision_history": [
+        {
+          "date": "2026-12-14T10:12:19Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-15T10:55:34Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+                "product": {
+                  "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_id": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel@3.5.0-150700.5.61.1?arch=aarch64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_id": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider@3.5.0-150700.5.61.1?arch=aarch64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+                "product": {
+                  "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_id": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl3@3.5.0-150700.5.61.1?arch=aarch64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+                "product": {
+                  "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_id": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssl-3@3.5.0-150700.5.61.1?arch=aarch64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                "product": {
+                  "name": "libopenssl-3-devel-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                  "product_id": "libopenssl-3-devel-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel-64bit@3.5.0-150700.5.61.1?arch=aarch64_ilp32"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                  "product_id": "libopenssl-3-fips-provider-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider-64bit@3.5.0-150700.5.61.1?arch=aarch64_ilp32"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                "product": {
+                  "name": "libopenssl3-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                  "product_id": "libopenssl3-64bit-0:3.5.0-150700.5.61.1.aarch64_ilp32",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/libopenssl3-64bit@3.5.0-150700.5.61.1?arch=aarch64_ilp32"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64_ilp32"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.i586",
+                "product": {
+                  "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.i586",
+                  "product_id": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.i586",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel@3.5.0-150700.5.61.1?arch=i586\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.i586",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.i586",
+                  "product_id": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.i586",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider@3.5.0-150700.5.61.1?arch=i586\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-0:3.5.0-150700.5.61.1.i586",
+                "product": {
+                  "name": "libopenssl3-0:3.5.0-150700.5.61.1.i586",
+                  "product_id": "libopenssl3-0:3.5.0-150700.5.61.1.i586",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl3@3.5.0-150700.5.61.1?arch=i586\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssl-3-0:3.5.0-150700.5.61.1.i586",
+                "product": {
+                  "name": "openssl-3-0:3.5.0-150700.5.61.1.i586",
+                  "product_id": "openssl-3-0:3.5.0-150700.5.61.1.i586",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssl-3@3.5.0-150700.5.61.1?arch=i586\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "i586"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openssl-3-doc-0:3.5.0-150700.5.61.1.noarch",
+                "product": {
+                  "name": "openssl-3-doc-0:3.5.0-150700.5.61.1.noarch",
+                  "product_id": "openssl-3-doc-0:3.5.0-150700.5.61.1.noarch",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssl-3-doc@3.5.0-150700.5.61.1?arch=noarch\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "noarch"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+                "product": {
+                  "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_id": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel@3.5.0-150700.5.61.1?arch=ppc64le\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_id": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider@3.5.0-150700.5.61.1?arch=ppc64le\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+                "product": {
+                  "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_id": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl3@3.5.0-150700.5.61.1?arch=ppc64le\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+                "product": {
+                  "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_id": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssl-3@3.5.0-150700.5.61.1?arch=ppc64le\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+                "product": {
+                  "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+                  "product_id": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel@3.5.0-150700.5.61.1?arch=s390x\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+                  "product_id": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider@3.5.0-150700.5.61.1?arch=s390x\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+                "product": {
+                  "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+                  "product_id": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl3@3.5.0-150700.5.61.1?arch=s390x\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+                "product": {
+                  "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+                  "product_id": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssl-3@3.5.0-150700.5.61.1?arch=s390x\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-devel-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "libopenssl-3-devel-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "libopenssl-3-devel-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-devel-32bit@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl-3-fips-provider-32bit@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl3@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libopenssl3-32bit@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+                "product": {
+                  "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_id": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openssl:openssl:3.5.0:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssl-3@3.5.0-150700.5.61.1?arch=x86_64\u0026upstream=openssl-3-0:3.5.0-150700.5.61.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-basesystem:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Desktop 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Desktop 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Desktop 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sled:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 25.4",
+                "product": {
+                  "name": "Open Enterprise Server 25.4",
+                  "product_id": "Open Enterprise Server 25.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell%2cinc:OES:25.4"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.aarch64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.s390x as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.s390x",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssl-3-0:3.5.0-150700.5.61.1.x86_64 as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        },
+        "product_reference": "openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-88822",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-88822"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Issue summary: QUIC, when performing automated peer detection, may allow\nuninitialized stack data to leak into the received address which is then used\nas the destination for outgoing packets.\n\nImpact summary: Applications using QUIC's automated peer detection mechanism\nmay receive an invalid address, leading to connection loss and disclosure of\nuninitialized stack data to an attacker observing the outgoing network traffic.\n\nCWE: CWE-457 (Use of Uninitialized Variable)\n\nDescription: The OpenSSL QUIC stack contains a feature in which, when using an\nalready connected socket, it will auto-detect the peer address during the SSL\nhandshake.  This feature uses the getpeername() function, passing a buffer of\nsufficient length to hold any supported address family, but passes a buffer\nlength that is only sized such that larger addresses, such as IPv6, cannot be\nretrieved. The getpeername() function however, still returns the full address\nlength, which is accepted as the valid input buffer length, leading to the\naddress buffer containing uninitialized stack data instead of the actual peer\naddress. The invalid peer address is then used as destination for the outgoing\npackets which leads to a connectivity breakage and a leakage of the\nuninitialized stack data to passive network observers.\n\nFIPS impact: no\nThe FIPS modules in 4.0, 3.6, 3.5, 3.4, and 3.0 are not affected by this CVE as\nthe affected protocol is not implemented in the FIPS module.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-88822",
+          "url": "https://www.suse.com/security/cve/CVE-2026-88822"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1289820 for CVE-2026-88822",
+          "url": "https://bugzilla.suse.com/1289820"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 5.3,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-14T10:12:19Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-88822"
+    },
+    {
+      "cve": "CVE-2026-88823",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-88823"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional\nAuthenticated Data (AAD) update as a reset of all the AAD supplied so far,\ninstead of leaving the AAD unchanged. An application that supplies its AAD in\nseveral fragments, one of which is empty, therefore produces or verifies\nmessages whose authentication tag does not cover the AAD supplied before\nthe empty fragment.\n\nImpact summary: Data an application intended to authenticate alongside a\nmessage is silently left unauthenticated. An attacker can forge the AAD of such\na message.\n\nCWE: CWE-325: Missing Cryptographic Step\n\nDescription: An application passing AAD in multiple chunks of which some have\nzero length will have the previous AAD chunks effectively unauthenticated. Also,\non context re-initialisation, the AAD was not reset, which meant that any AAD\naccumulated from the previous context usage were also included in the AAD of the\nnew message.\n\nThe fix makes a zero-length AAD update a no-op and clears any accumulated AAD\nwhenever the context is re-initialised with a key or a nonce.\nA re-initialisation that only changes parameters keeps the AAD.\n\nFIPS impact: no\nThe FIPS modules are not affected, as AES-GCM-SIV is not a FIPS approved\nalgorithm and is implemented only in the default provider, outside the\nOpenSSL FIPS module boundary.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-88823",
+          "url": "https://www.suse.com/security/cve/CVE-2026-88823"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1289569 for CVE-2026-88823",
+          "url": "https://bugzilla.suse.com/1289569"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 4.8,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "Open Enterprise Server 25.4:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Desktop 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-devel-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl-3-fips-provider-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:libopenssl3-32bit-0:3.5.0-150700.5.61.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.s390x",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:openssl-3-0:3.5.0-150700.5.61.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-14T10:12:19Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-88823"
+    }
+  ]
+}
