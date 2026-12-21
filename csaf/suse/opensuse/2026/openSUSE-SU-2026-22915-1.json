@@ -1,0 +1,621 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "moderate"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for shadow",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for shadow fixes the following issues:\n\nChanges in shadow:\n\nUpdate to 4.20.4:\n\n  Security fixes:\n\n  * CVE-2026-135901: Fixed symlink following in new[ug]idmap(1) (bsc#1290538)\n    + Use openat2(2) to avoid following symlinks and bind mounts.\n    + Drop fd:N.\n\n  Regression fixes:\n\n  * lib/nscd.h\n    + Fix build error due to wrong type. Regression introduced in 4.20.3.\n  * chfn(1)\n    + Restore an error message that was accidentally made unreachable. Regression introduced in 4.20.0.\n  * chpasswd(8)\n    + Respect chroot/prefix when reading \u003c/etc/login.defs\u003e. Regression introduced in 4.12.\n  * groupmod(8)\n    + Fix wrong database name in syslog(3) message. Regression introduced in 4.1.3.\n\nUpdate to 4.20.3:\n\n  * Build error when using '--with-nscd=no' (bug introduced in v4.19.0).\n\nUpdate to 4.20.2:\n\n  * lib/: Add missing include.\n  * Remove unused build flag\n\n\n- Update to 4.20.0:\n\n* Removals:\n\n    The following programs and features were deprecated in 4.19\n    or earlier, and have been removed in 4.20:\n\n    + expiry(1) (deprecated in 4.19). See #1481 and #1432.\n    + login.defs(5): ENCRYPT_METHOD: DES (deprecated in 4.19). See #1456.\n    + login.defs(5): ENCRYPT_METHOD: MD5 (deprecated in 4.19). See #1457.\n    + login.defs(5): MD5_CRPYT_ENAB (deprecated since the dinosaurs were around). See #1455.\n    + shadow(5): .sp_min (deprecated in 4.19). See #1482.\n      This also includes the following removals:\n      - chage(1): -m,--mindays (also the interactive version)\n      - passwd(1): -n,--mindays\n      - login.defs(5): PASS_MIN_DAYS\n      This feature is considered a vulnerability, and was removed without replacement.\n      Programs will now fail when any of those flags or variable are specified.\n      This is intentional, and should help identify any scripts that rely on\n      these.\n    + groupmems(8) (deprecated in 4.19). See #1343 and #1601. Use usermod(8) instead.\n    + logoutd(8) (deprecated in 4.19). See #999 and #1344.\n\n  * Defaults:\n\n    The following default values were changed:\n\n    + login.defs(5): Remove defaults for password expiration (PASS_MAX_DAYS, PASS_WARN_AGE). See #1428.\n    + login.defs(5): ENCRYPT_METHOD: Default to SHA512 (previously, it was DES). See #1278 and #1454.\n      Users should still explicitly specify it, since other programs that read login.defs(5) may still default to DES.\n\n  * Features:\n\n    The following features that were optional in 4.19 are now unconditionally supported in 4.20.\n    + SHA256, SHA512 See #1278 and #1452.\n\n  * Regressions:\n\n    Some regressions have been introduced (as side effects of bug fixes) and they're here to stay. Users must adapt.\n    + `su - \u003cUSERNAME\u003e` as root brings inappropriate ioctl for device #1704\n      With Linux kernels \u003e=v6.2, and /proc/sys/dev/tty/legacy_tiocsti set to 0,\n      everything is (hopefully) fine. Otherwise, running su - some_user from\n      root is unsafe, and it won't work correctly, to avoid security problems.\n    + `usermod --unlock` on an account without valid password will exit with status 20 instead of print a warning #1706\n\n  * Dependencies:\n\n    + We've removed an unused dependency (libattr). See #1473.\n\n  * Deprecations:\n\n    No new deprecations since 4.19. However, we maintain the deprecations from then.\n\nSUSE side changes:\n\n* login_defs:\n\n  - Drop PASS_MAX_DAYS/PASS_MIN_DAYS/PASS_WARN_AGE. We set them to 0 earlier to\n    disable them because PAM handles it. So we have the same effect still.\n  - Drop PASS_MAX_LEN since DES support got removed.\n  - Drop MD5_CRYPT_ENAB.\n  - PASS_CHANGE_TRIES got dropped upstream.\n  - Drop PASS_MAX_DAYS, PASS_MIN_DAYS, PASS_WARN_AGE, PASS_MAX_LEN, and PASS_MIN_LEN.\n\n- Add PASS_ALWAYS_WARN, PASS_CHANGE_TRIES, PASS_MAX_DAYS, PASS_MIN_LEN,\n  PASS_WARN_AGE, OBSCURE_CHECKS_ENAB to false positives in shadow-login_defs-check.sh\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "openSUSE-Leap-16.1-289",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/opensuse-su-2026_22915-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290538",
+        "url": "https://bugzilla.suse.com/1290538"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-135901 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-135901/"
+      }
+    ],
+    "title": "Security update for shadow",
+    "tracking": {
+      "current_release_date": "2026-12-21T10:24:34Z",
+      "generator": {
+        "date": "2026-12-11T19:19:36Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "openSUSE-SU-2026:22915-1",
+      "initial_release_date": "2026-12-11T19:19:36Z",
+      "revision_history": [
+        {
+          "date": "2026-12-11T19:19:36Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-21T10:24:34Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+                "product": {
+                  "name": "libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+                  "product_id": "libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid-devel@4.20.4-160100.1.1?arch=aarch64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsubid6-0:4.20.4-160100.1.1.aarch64",
+                "product": {
+                  "name": "libsubid6-0:4.20.4-160100.1.1.aarch64",
+                  "product_id": "libsubid6-0:4.20.4-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid6@4.20.4-160100.1.1?arch=aarch64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-0:4.20.4-160100.1.1.aarch64",
+                "product": {
+                  "name": "shadow-0:4.20.4-160100.1.1.aarch64",
+                  "product_id": "shadow-0:4.20.4-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow@4.20.4-160100.1.1?arch=aarch64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+                "product": {
+                  "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+                  "product_id": "shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow-pw-mgmt@4.20.4-160100.1.1?arch=aarch64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "login_defs-0:4.20.4-160100.1.1.noarch",
+                "product": {
+                  "name": "login_defs-0:4.20.4-160100.1.1.noarch",
+                  "product_id": "login_defs-0:4.20.4-160100.1.1.noarch",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/login_defs@4.20.4-160100.1.1?arch=noarch\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "noarch"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+                "product": {
+                  "name": "libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+                  "product_id": "libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid-devel@4.20.4-160100.1.1?arch=ppc64le\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsubid6-0:4.20.4-160100.1.1.ppc64le",
+                "product": {
+                  "name": "libsubid6-0:4.20.4-160100.1.1.ppc64le",
+                  "product_id": "libsubid6-0:4.20.4-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid6@4.20.4-160100.1.1?arch=ppc64le\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-0:4.20.4-160100.1.1.ppc64le",
+                "product": {
+                  "name": "shadow-0:4.20.4-160100.1.1.ppc64le",
+                  "product_id": "shadow-0:4.20.4-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow@4.20.4-160100.1.1?arch=ppc64le\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+                "product": {
+                  "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+                  "product_id": "shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow-pw-mgmt@4.20.4-160100.1.1?arch=ppc64le\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsubid-devel-0:4.20.4-160100.1.1.s390x",
+                "product": {
+                  "name": "libsubid-devel-0:4.20.4-160100.1.1.s390x",
+                  "product_id": "libsubid-devel-0:4.20.4-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid-devel@4.20.4-160100.1.1?arch=s390x\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsubid6-0:4.20.4-160100.1.1.s390x",
+                "product": {
+                  "name": "libsubid6-0:4.20.4-160100.1.1.s390x",
+                  "product_id": "libsubid6-0:4.20.4-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid6@4.20.4-160100.1.1?arch=s390x\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-0:4.20.4-160100.1.1.s390x",
+                "product": {
+                  "name": "shadow-0:4.20.4-160100.1.1.s390x",
+                  "product_id": "shadow-0:4.20.4-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow@4.20.4-160100.1.1?arch=s390x\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+                "product": {
+                  "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+                  "product_id": "shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow-pw-mgmt@4.20.4-160100.1.1?arch=s390x\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+                "product": {
+                  "name": "libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+                  "product_id": "libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid-devel@4.20.4-160100.1.1?arch=x86_64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "libsubid6-0:4.20.4-160100.1.1.x86_64",
+                "product": {
+                  "name": "libsubid6-0:4.20.4-160100.1.1.x86_64",
+                  "product_id": "libsubid6-0:4.20.4-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/libsubid6@4.20.4-160100.1.1?arch=x86_64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-0:4.20.4-160100.1.1.x86_64",
+                "product": {
+                  "name": "shadow-0:4.20.4-160100.1.1.x86_64",
+                  "product_id": "shadow-0:4.20.4-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow@4.20.4-160100.1.1?arch=x86_64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64",
+                "product": {
+                  "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64",
+                  "product_id": "shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:shadow_project:shadow:4.20.4:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/shadow-pw-mgmt@4.20.4-160100.1.1?arch=x86_64\u0026upstream=shadow-0:4.20.4-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "openSUSE Leap 16.1",
+                "product": {
+                  "name": "openSUSE Leap 16.1",
+                  "product_id": "openSUSE Leap 16.1"
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid-devel-0:4.20.4-160100.1.1.aarch64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.aarch64"
+        },
+        "product_reference": "libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid-devel-0:4.20.4-160100.1.1.ppc64le as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.ppc64le"
+        },
+        "product_reference": "libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid-devel-0:4.20.4-160100.1.1.s390x as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.s390x"
+        },
+        "product_reference": "libsubid-devel-0:4.20.4-160100.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid-devel-0:4.20.4-160100.1.1.x86_64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.x86_64"
+        },
+        "product_reference": "libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid6-0:4.20.4-160100.1.1.aarch64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.aarch64"
+        },
+        "product_reference": "libsubid6-0:4.20.4-160100.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid6-0:4.20.4-160100.1.1.ppc64le as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.ppc64le"
+        },
+        "product_reference": "libsubid6-0:4.20.4-160100.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid6-0:4.20.4-160100.1.1.s390x as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.s390x"
+        },
+        "product_reference": "libsubid6-0:4.20.4-160100.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "libsubid6-0:4.20.4-160100.1.1.x86_64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.x86_64"
+        },
+        "product_reference": "libsubid6-0:4.20.4-160100.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "login_defs-0:4.20.4-160100.1.1.noarch as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:login_defs-0:4.20.4-160100.1.1.noarch"
+        },
+        "product_reference": "login_defs-0:4.20.4-160100.1.1.noarch",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-0:4.20.4-160100.1.1.aarch64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.aarch64"
+        },
+        "product_reference": "shadow-0:4.20.4-160100.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-0:4.20.4-160100.1.1.ppc64le as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.ppc64le"
+        },
+        "product_reference": "shadow-0:4.20.4-160100.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-0:4.20.4-160100.1.1.s390x as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.s390x"
+        },
+        "product_reference": "shadow-0:4.20.4-160100.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-0:4.20.4-160100.1.1.x86_64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.x86_64"
+        },
+        "product_reference": "shadow-0:4.20.4-160100.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64"
+        },
+        "product_reference": "shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le"
+        },
+        "product_reference": "shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x"
+        },
+        "product_reference": "shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64 as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64"
+        },
+        "product_reference": "shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-135901",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-135901"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "A flaw was found in shadow-utils. The newgidmap and newuidmap utilities validate that a caller-supplied file descriptor refers to a directory on the /proc filesystem by comparing device numbers, then open a file by name relative to that directory to write privileged group/user ID mapping data. A local, unprivileged user can use Linux user and mount namespaces to bind-mount an attacker-chosen file over the expected path, defeating the device-number check and causing the helper to overwrite the first five bytes of the attacker-chosen file with fixed content.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+          "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+          "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.s390x",
+          "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+          "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.aarch64",
+          "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.ppc64le",
+          "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.s390x",
+          "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.x86_64",
+          "openSUSE Leap 16.1:login_defs-0:4.20.4-160100.1.1.noarch",
+          "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.aarch64",
+          "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.ppc64le",
+          "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.s390x",
+          "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.x86_64",
+          "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+          "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+          "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+          "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-135901",
+          "url": "https://www.suse.com/security/cve/CVE-2026-135901"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1290538 for CVE-2026-135901",
+          "url": "https://bugzilla.suse.com/1290538"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.x86_64",
+            "openSUSE Leap 16.1:login_defs-0:4.20.4-160100.1.1.noarch",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.x86_64",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 3.3,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:libsubid-devel-0:4.20.4-160100.1.1.x86_64",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:libsubid6-0:4.20.4-160100.1.1.x86_64",
+            "openSUSE Leap 16.1:login_defs-0:4.20.4-160100.1.1.noarch",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:shadow-0:4.20.4-160100.1.1.x86_64",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.aarch64",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.ppc64le",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.s390x",
+            "openSUSE Leap 16.1:shadow-pw-mgmt-0:4.20.4-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-11T19:19:36Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-135901"
+    }
+  ]
+}

@@ -131,7 +131,7 @@
     ],
     "title": "php8-8.5.14-1.1 on GA media",
     "tracking": {
-      "current_release_date": "2026-12-18T17:36:11Z",
+      "current_release_date": "2026-12-21T10:22:27Z",
       "generator": {
         "date": "2026-12-17T00:00:00Z",
         "engine": {
@@ -151,10 +151,15 @@
           "date": "2026-12-18T17:36:11Z",
           "number": "2",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-21T10:22:27Z",
+          "number": "3",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -12916,7 +12921,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "PHP Apache module use-after-free during internal redirects.\n\nPHP running as an Apache module (apache2handler) can start and shut down a second PHP request when Apache internally redirects a request that PHP is still handling. The nested shutdown frees memory and request state that the first request continues to use. When a local ErrorDocument 400 is handled by PHP, an unauthenticated remote attacker can trigger this with a chunked multipart request with malformed framing sent to any PHP script, which can crash the worker and may allow arbitrary code execution. Other internal redirects, such as a PHP-backed ErrorDocument 500, need a trigger in the application. PHP-FPM and PHP-CGI are not affected.\n\nThis issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.",
+          "text": "PHP Apache module use-after-free during internal redirects.\n\n\n\nPHP running as an Apache module (apache2handler) can start and shut down a second PHP request when Apache internally redirects a request that PHP is still handling. The nested shutdown frees memory and request state that the first request continues to use. When a local ErrorDocument 400 is handled by PHP, an unauthenticated remote attacker can trigger this with a chunked multipart request with malformed framing sent to any PHP script, which can crash the worker and may allow arbitrary code execution. Other internal redirects, such as a PHP-backed ErrorDocument 500, need a trigger in the application. PHP-FPM and PHP-CGI are not affected.\n\n\n\nThis issue affects PHP versions before 8.2.37, 8.3.* before 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14 and 8.6.* before 8.6.1.",
           "title": "CVE description"
         }
       ],

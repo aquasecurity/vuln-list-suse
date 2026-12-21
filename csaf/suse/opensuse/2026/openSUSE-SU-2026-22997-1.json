@@ -1,0 +1,199 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "important"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for python-graphql-core",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for python-graphql-core fixes the following issues:\n\nChanges in python-graphql-core:\n\n- Modify patch for CVE-2026-75508: use max_tokens\n  instead of DocumentNode.token_count in the testsuite.\n- CVE-2026-134795: enforce max_tokens in lexer while skipping comment runs\n  (bsc#1292128)\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "openSUSE-Leap-16.1-packagehub-113",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/opensuse-su-2026_22997-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1292128",
+        "url": "https://bugzilla.suse.com/1292128"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-134795 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-134795/"
+      }
+    ],
+    "title": "Security update for python-graphql-core",
+    "tracking": {
+      "current_release_date": "2026-12-21T10:25:44Z",
+      "generator": {
+        "date": "2026-12-16T14:24:16Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "openSUSE-SU-2026:22997-1",
+      "initial_release_date": "2026-12-16T14:24:16Z",
+      "revision_history": [
+        {
+          "date": "2026-12-16T14:24:16Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-21T10:25:44Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "python313-graphql-core-0:3.2.6-bp161.3.1.noarch",
+                "product": {
+                  "name": "python313-graphql-core-0:3.2.6-bp161.3.1.noarch",
+                  "product_id": "python313-graphql-core-0:3.2.6-bp161.3.1.noarch",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/python313-graphql-core@3.2.6-bp161.3.1?arch=noarch"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "noarch"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "openSUSE Leap 16.1",
+                "product": {
+                  "name": "openSUSE Leap 16.1",
+                  "product_id": "openSUSE Leap 16.1"
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "python313-graphql-core-0:3.2.6-bp161.3.1.noarch as component of openSUSE Leap 16.1",
+          "product_id": "openSUSE Leap 16.1:python313-graphql-core-0:3.2.6-bp161.3.1.noarch"
+        },
+        "product_reference": "python313-graphql-core-0:3.2.6-bp161.3.1.noarch",
+        "relates_to_product_reference": "openSUSE Leap 16.1"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-134795",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-134795"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "graphql-core 3.2.12 before 3.2.14 and 3.3.0rc1 before 3.3.2 contains a denial of service vulnerability that allows unauthenticated attackers to bypass the parser max_tokens limit using long runs of comments. Attackers can submit GraphQL documents of consecutive comments that Lexer.lookahead fully tokenizes before limit checks, consuming CPU and memory proportional to document size.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "openSUSE Leap 16.1:python313-graphql-core-0:3.2.6-bp161.3.1.noarch"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-134795",
+          "url": "https://www.suse.com/security/cve/CVE-2026-134795"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1292128 for CVE-2026-134795",
+          "url": "https://bugzilla.suse.com/1292128"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "openSUSE Leap 16.1:python313-graphql-core-0:3.2.6-bp161.3.1.noarch"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-16T14:24:16Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-134795"
+    }
+  ]
+}
