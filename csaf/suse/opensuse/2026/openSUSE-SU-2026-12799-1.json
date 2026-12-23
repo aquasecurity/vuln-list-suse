@@ -3576,7 +3576,7 @@
     ],
     "title": "kernel-devel-7.3.8-1.1 on GA media",
     "tracking": {
-      "current_release_date": "2026-12-11T10:51:19Z",
+      "current_release_date": "2026-12-22T18:24:45Z",
       "generator": {
         "date": "2026-12-09T00:00:00Z",
         "engine": {
@@ -3601,10 +3601,20 @@
           "date": "2026-12-11T10:51:19Z",
           "number": "3",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-22T10:47:38Z",
+          "number": "4",
+          "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-22T18:24:45Z",
+          "number": "5",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "3"
+      "version": "5"
     }
   },
   "product_tree": {
@@ -42935,7 +42945,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-auth: reject incomplete DHCHAP messages\n\nCommit c9359401036e (\"nvmet-auth: reject undersized AUTH_SEND\npayloads\") only ensures that AUTH_SEND has auth_type and auth_id\nbefore nvmet_execute_auth_send() starts parsing the payload, but the\nDHCHAP path reads t_id before it verifies message lengths. A two-byte\nDHCHAP NEGOTIATE payload can therefore still trigger an OOB read that\nKASAN reports as:\n\n  BUG: KASAN: slab-out-of-bounds in nvmet_execute_auth_send\n  Read of size 2 at addr ffff8880030d8364\n\nRequire the payload to cover the minimum DHCHAP message length\nbefore parsing it.",
+          "text": "This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
           "title": "CVE description"
         }
       ],
@@ -64109,6 +64119,11 @@
           "category": "external",
           "summary": "SUSE Bug 1292909 for CVE-2026-139281",
           "url": "https://bugzilla.suse.com/1292909"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1297368 for CVE-2026-139281",
+          "url": "https://bugzilla.suse.com/1297368"
         }
       ],
       "remediations": [
@@ -70071,6 +70086,34 @@
           "category": "vendor_fix",
           "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
           "product_ids": [
+            "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.aarch64",
+            "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.ppc64le",
+            "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.s390x",
+            "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.x86_64",
+            "openSUSE Tumbleweed:kernel-macros-0:7.3.8-1.1.aarch64",
+            "openSUSE Tumbleweed:kernel-macros-0:7.3.8-1.1.ppc64le",
+            "openSUSE Tumbleweed:kernel-macros-0:7.3.8-1.1.s390x",
+            "openSUSE Tumbleweed:kernel-macros-0:7.3.8-1.1.x86_64",
+            "openSUSE Tumbleweed:kernel-source-0:7.3.8-1.1.aarch64",
+            "openSUSE Tumbleweed:kernel-source-0:7.3.8-1.1.ppc64le",
+            "openSUSE Tumbleweed:kernel-source-0:7.3.8-1.1.s390x",
+            "openSUSE Tumbleweed:kernel-source-0:7.3.8-1.1.x86_64",
+            "openSUSE Tumbleweed:kernel-source-vanilla-0:7.3.8-1.1.aarch64",
+            "openSUSE Tumbleweed:kernel-source-vanilla-0:7.3.8-1.1.ppc64le",
+            "openSUSE Tumbleweed:kernel-source-vanilla-0:7.3.8-1.1.s390x",
+            "openSUSE Tumbleweed:kernel-source-vanilla-0:7.3.8-1.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 2.5,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
             "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.aarch64",
             "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.ppc64le",
             "openSUSE Tumbleweed:kernel-devel-0:7.3.8-1.1.s390x",
