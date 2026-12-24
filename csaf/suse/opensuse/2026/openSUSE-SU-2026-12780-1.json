@@ -61,7 +61,7 @@
     ],
     "title": "libvirt-12.10.0-1.1 on GA media",
     "tracking": {
-      "current_release_date": "2026-12-06T16:32:04Z",
+      "current_release_date": "2026-12-24T10:29:42Z",
       "generator": {
         "date": "2026-12-05T00:00:00Z",
         "engine": {
@@ -81,10 +81,15 @@
           "date": "2026-12-06T16:32:04Z",
           "number": "2",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-24T10:29:42Z",
+          "number": "3",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -3344,7 +3349,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "A flaw was found in libvirt's SASL authentication handling. The SASL authentication RPCs are dispatched before client authentication is completed, and the SASL step handler does not verify that the SASL start step has been performed first. By sending an out-of-order sequence of SASL RPCs (SASL_INIT followed by SASL_STEP, skipping SASL_START), an unauthenticated client connected to a socket that is configured to use SASL authentication (for example listen_tcp or listen_tls with auth_tcp/auth_tls set to \"sasl\") causes libvirtd or virtproxyd to dereference an uninitialized session structure and crash with a NULL pointer dereference, resulting in a denial of service.",
           "title": "CVE description"
         }
       ],

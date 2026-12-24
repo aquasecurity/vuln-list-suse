@@ -1,0 +1,1006 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "important"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for perl-MIME-Base32, perl-URI",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for perl-MIME-Base32, perl-URI fixes the following issue:\n\n- CVE-2026-19953: non-NFC host names encoded to non-standard punycode labels due to missing normalization in `nameprep`\n  (bsc#1277886).\n\nChanges for perl-MIME-Base32:\n\n- updated to 1.303\n see /usr/share/doc/packages/perl-MIME-Base32/Changes\n\nChanges for perl-URI:\n\nUpdated to 5.370.0 (5.37):\n\nsee /usr/share/doc/packages/perl-URI/Changes\n \n - Preserve leading and trailing whitespace in file:// URI paths instead\n of silently stripping it (GH#95) (Jacques Deguest)\n - Apply Unicode NFC normalization in URI::_idna nameprep so IDNA host\n encoding matches other clients instead of emitting a non-standard,\n non-round-tripping A-label [CVE-2026-19953] (reported by Naseeb Dangi,\n @naseeb0) (GH#191) bsc#1277886\n - Strip leading zeros from port numbers in canonical URIs (GH#69) (GH#162)\n - Add WebSocket (ws, wss) URI (GH#158) (david-dick)\n - Add smtp scheme (GH#156) (SineSwiper)\n - Add authority() to URI::otpauth (GH#152) (GH#153) (Lester Hightower)\n - Implement URI::smb for Samba/CIFS (GH#149) (buralien)\n - Silence warnings issued in t/otpauth.t (GH#154) (Olaf Alders)\n - Re-releasing with corrected module permissions. No changes since 5.31\n - Add scp, ftps, ftpes, irc, ircs schemes (GH#16) (SineSwiper)\n - Add otpauth URI (GH#145) (david-dick)\n - Using Scalar::Util::reftype instead of just ref(), but mindful this time\n about definedness to avoid warnings (GH#140) (Jacques Deguest)\n - Add missing NAME section to POD of URI::geo (GH#142) (gregor herrmann)\n - Add URI::geo (GH#141) (david-dick)\n - cache scheme so it never attempt to load it again (GH#55) (mschae94)\n - Really revert 'use Scalar::Util::reftype instead of ref to check for\n ARRAY' (GH#136) (Olaf Alders)\n - Revert the reftype change introduced in 5.22 as it causes warnings.\n (GH#134) (Olaf Alders)\n - Use Scalar::Util::reftype instead of ref to check for ARRAY (GH#132)\n (Jacques Deguest)\n - Fix version declarations in icap.pm and icaps.pm (GH#131) (Olaf Alders)\n - Remove Shebang and Taint from all tests.\n - Fix t/query.t to get rid of a warning about join() on\n array with undef\n - Add icap and icaps URIs (GH#130) (david-dick)\n - Form parameters without values are now represented by undef (GH#65)\n (Gianni Ceccarelli)\n - Add a GH workflow to test LWP::Curl (GH#116) (Olaf Alders)\n - Add documentation examples for the host() and ihost() methods (GH#28)\n (Sebastian Willing)\n - Remove colon from username:password if there is no password (GH#31)\n (David E. Wheeler, Joenio Marques da Costa, Julien Fiegehenn)\n - Prefix private methods with _ in URI::_punycode (GH#47) (David E Wheeler)\n - Updated RFC references in the pod documentation for URI::file (GH#117)\n (Hakon Hgland)\n - Fix SIP URI encoder/decoder (GH#118) (ryankereliuk)\n - Merge the methods from URI::QueryParam into URI, so they are always\n available (GH#114) (Graham Knop)\n - Teach uri_escape to accept a Regexp object as the characters to escape\n as an alternative to a character class. (GH#113) (Graham Knop)\n - Fix uri_escape allowing \\w style character classes in its character set\n parameter (GH#112) (Graham Knop)\n - Regression test added for a previous bug (5.11) in URI::file (Perlbotics).\n file() method of URI::file can return the current working directory\n instead of the properly unescaped path. (GH#106) (Perlbotics)\n - Replace 'Test' with 'Test::More' (GH#107) (James Raspass)\n - Replace raw TAP printing with 'Test::More' (GH#108) (James Raspass)\n - Apply perlimports to tests (GH#110) (Olaf Alders)\n - Improve escaping of unwanted characters (GH#78) (Branislav Zahradnk)\n - Fix an issue where i.e. 'file:///tmp/###' was not properly escaped.\n A non-existing authority part was accidentally processed.\n Details: https://github.com/libwww-perl/URI/issues/102\n (GH#102) (Perlbotics)\n - Reverts to previous behavior (5.10) for 'mailto:' scheme for\n escaping square brackets.\n - Fix some typos in URI::file (GH#94) (Olaf Alders)\n - Escape square brackets in path (GH#100) (Perlbotics)\n - Fix storable.t (GH#97) (Shoichi Kaji)\n - Remove Authority section from dist.ini (GH#86) (Olaf Alders)\n - Make URI::mailto parse subaddresses with + sign correctly (GH#89) (Julien Fiegehenn)\n - Update Business::ISBN version requirements (GH#85) (brian d foy and Olaf\n Alders)\n - added URI::nntps (GH#82)\n - Tidy import statements (GH#80) (Olaf Alders)\n - Bump all versions to 5.05 in order to remove various version mismatches.\n (GH #77) (Olaf Alders)\n - Add a simple test case for an ipv6 host (GH#66) (Olaf Alders)\n - Revert changes introduced in 1.75\n - $uri-\u003ecanonical unconditionally returns a clone (GH#58) (Dorian Taylor)\n - avoid 'uninitialized' warning in URI::File when host has no domain name\n set (PR#53, thanks Shoichi Kaji!)\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-2026-6231,SUSE-SLE-Module-Basesystem-15-SP7-2026-6231,SUSE-SLE-Module-Packagehub-Subpackages-15-SP7-2026-6231,SUSE-SLE-Product-HPC-15-SP4-ESPOS-2026-6231,SUSE-SLE-Product-HPC-15-SP4-LTSS-2026-6231,SUSE-SLE-Product-HPC-15-SP5-ESPOS-2026-6231,SUSE-SLE-Product-HPC-15-SP5-LTSS-2026-6231,SUSE-SLE-Product-SLES-15-SP4-LTSS-2026-6231,SUSE-SLE-Product-SLES-15-SP5-LTSS-2026-6231,SUSE-SLE-Product-SLES-15-SP6-LTSS-2026-6231,SUSE-SLE-Product-SLES_SAP-15-SP4-2026-6231,SUSE-SLE-Product-SLES_SAP-15-SP5-2026-6231,SUSE-SLE-Product-SLES_SAP-15-SP6-2026-6231",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_6231-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:6231-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20266231-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:6231-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-20266231-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1277886",
+        "url": "https://bugzilla.suse.com/1277886"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-19953 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-19953/"
+      }
+    ],
+    "title": "Security update for perl-MIME-Base32, perl-URI",
+    "tracking": {
+      "current_release_date": "2026-12-24T10:27:22Z",
+      "generator": {
+        "date": "2026-12-23T16:54:03Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:6231-1",
+      "initial_release_date": "2026-12-23T16:54:03Z",
+      "revision_history": [
+        {
+          "date": "2026-12-23T16:54:03Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-24T10:27:22Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+                "product": {
+                  "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+                  "product_id": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/perl-MIME-Base32@1.303.0-150000.1.3.1?arch=noarch\u0026upstream=perl-MIME-Base32-0:1.303.0-150000.1.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+                "product": {
+                  "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+                  "product_id": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+                  "product_identification_helper": {
+                    "purl": "pkg:rpm/suse/perl-URI@5.370.0-150000.3.6.1?arch=noarch\u0026upstream=perl-URI-0:5.370.0-150000.3.6.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "noarch"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle-module-basesystem:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Desktop 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Desktop 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Desktop 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sled:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 25.4",
+                "product": {
+                  "name": "Open Enterprise Server 25.4",
+                  "product_id": "Open Enterprise Server 25.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell%2cinc:OES:25.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Module for Package Hub 15 SP7",
+                "product": {
+                  "name": "SUSE Linux Enterprise Module for Package Hub 15 SP7",
+                  "product_id": "SUSE Linux Enterprise Module for Package Hub 15 SP7",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:packagehub:15:sp7"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-espos:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-ltss:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-espos:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc-ltss:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                  "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sle_hpc:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP4-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP4-LTSS",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP4-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles-ltss:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 23.4",
+                "product": {
+                  "name": "Open Enterprise Server 23.4",
+                  "product_id": "Open Enterprise Server 23.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell%2cinc:OES:23.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "Open Enterprise Server 24.4",
+                "product": {
+                  "name": "Open Enterprise Server 24.4",
+                  "product_id": "Open Enterprise Server 24.4",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:novell%2cinc:OES:24.4"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP5-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles-ltss:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp5"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP6-LTSS",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles-ltss:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Server 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:15:sp6"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                  "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles_sap:15:sp6"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Basesystem 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Desktop 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Desktop 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Module for Basesystem 15 SP7",
+          "product_id": "Open Enterprise Server 25.4:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 25.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Module for Package Hub 15 SP7",
+          "product_id": "SUSE Linux Enterprise Module for Package Hub 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Module for Package Hub 15 SP7"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise High Performance Computing 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "Open Enterprise Server 23.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "Open Enterprise Server 23.4:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 23.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "Open Enterprise Server 24.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP4-LTSS",
+          "product_id": "Open Enterprise Server 24.4:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "Open Enterprise Server 24.4"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP5-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP5"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6-LTSS"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch"
+        },
+        "product_reference": "perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "perl-URI-0:5.370.0-150000.3.6.1.noarch as component of SUSE Linux Enterprise Server 15 SP6-LTSS",
+          "product_id": "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        },
+        "product_reference": "perl-URI-0:5.370.0-150000.3.6.1.noarch",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP Applications 15 SP6"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-19953",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-19953"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "URI versions before 5.36 for Perl encode non-NFC host names to non-standard punycode labels via missing normalization in nameprep.\n\nnameprep lowercases each host label but performs no Unicode normalization. IDNA requires a label to be normalized to Form C before it is encoded (RFC 5891), so a label that is not already in NFC is encoded to a different A-label than its normalized form. A label built from the precomposed Devanagari sequence U+0958 U+093E encodes to xn--72b5c without normalization but to xn--11b2fg after NFC normalization, and xn--72b5c does not round-trip back to the original label.\n\nAny caller that reads host() from a URI built from untrusted input and uses it for a security decision (an allow or deny list, an SSRF filter, deduplication, a cache key) sees the non-standard label, while a client that fetches the same URL resolves the NFC form, so the check and the fetch can disagree about the host.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "Open Enterprise Server 23.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "Open Enterprise Server 23.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "Open Enterprise Server 24.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "Open Enterprise Server 24.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "Open Enterprise Server 25.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "Open Enterprise Server 25.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Desktop 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Desktop 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Module for Package Hub 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+          "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-19953",
+          "url": "https://www.suse.com/security/cve/CVE-2026-19953"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1277886 for CVE-2026-19953",
+          "url": "https://bugzilla.suse.com/1277886"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "Open Enterprise Server 23.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "Open Enterprise Server 23.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "Open Enterprise Server 24.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "Open Enterprise Server 24.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "Open Enterprise Server 25.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "Open Enterprise Server 25.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Desktop 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Desktop 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Module for Package Hub 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 5.3,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "Open Enterprise Server 23.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "Open Enterprise Server 23.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "Open Enterprise Server 24.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "Open Enterprise Server 24.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "Open Enterprise Server 25.4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "Open Enterprise Server 25.4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Desktop 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Desktop 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-ESPOS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise High Performance Computing 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Module for Basesystem 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Module for Package Hub 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6-LTSS:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP4:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP5:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP6:perl-URI-0:5.370.0-150000.3.6.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-MIME-Base32-0:1.303.0-150000.1.3.1.noarch",
+            "SUSE Linux Enterprise Server for SAP Applications 15 SP7:perl-URI-0:5.370.0-150000.3.6.1.noarch"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-23T16:54:03Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-19953"
+    }
+  ]
+}

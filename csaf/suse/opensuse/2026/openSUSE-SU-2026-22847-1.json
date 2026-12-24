@@ -106,7 +106,7 @@
     ],
     "title": "Security update for python-asyncssh",
     "tracking": {
-      "current_release_date": "2026-12-21T10:23:17Z",
+      "current_release_date": "2026-12-24T10:30:55Z",
       "generator": {
         "date": "2026-12-15T11:51:54Z",
         "engine": {
@@ -126,10 +126,15 @@
           "date": "2026-12-21T10:23:17Z",
           "number": "2",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-24T10:30:55Z",
+          "number": "3",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -322,7 +327,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "AsyncSSH 1.13.1 before 2.24.2 contains an improper authentication vulnerability in SSHConnection._match_known_hosts that accumulates trusted client host keys across host-based authentication attempts on one connection. With trust_client_host enabled, attackers holding one known client host's private key can retry naming another known host and log in as users authorized only from that host.",
+          "text": "AsyncSSH 1.13.1 before 2.24.2 contains an improper authentication vulnerability in SSHConnection._match_known_hosts that accumulates trusted client host keys across host-based authentication attempts on one connection. With trust_client_host enabled, attackers holding one known client host's private key can retry naming another known host and log in as users authorized only from that host. Only applications that override validate_host_based_user() and use its client_host argument to decide access are affected; the default implementation is not.",
           "title": "CVE description"
         }
       ],
@@ -372,7 +377,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "AsyncSSH 1.13.1 before 2.24.2 contains an improper certificate validation vulnerability that allows remote clients to authenticate as users by abusing X.509 certificates matched in known_client_hosts. Attackers can make a failed host-based authentication attempt with any host key, adding host-only CA certificates to the trust anchors, then authenticate using user certificates issued under those CAs.",
+          "text": "AsyncSSH 1.13.1 before 2.24.2 contains an improper certificate validation vulnerability that allows remote clients to authenticate as users by abusing X.509 certificates matched in known_client_hosts. Attackers can make a failed host-based authentication attempt with any host key, adding host-only CA certificates to the trust anchors, then authenticate using user certificates issued under those CAs. Only servers that list X.509 certificates in known_client_hosts and whose authorized keys accept X.509 user certificates by subject name are affected.",
           "title": "CVE description"
         }
       ],
