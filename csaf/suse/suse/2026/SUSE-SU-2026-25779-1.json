@@ -1,0 +1,1200 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "important"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for go1.26",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for go1.26 fixes the following issues:\n\nChanges in go1.26:\n\n- go1.26.12 (released 2026-12-08) includes security fixes to the\n  mime, mime/multipart, and net/http packages, as well as bug fixes\n  to cgo, the go command, the compiler, the runtime, and the\n  crypto/aes, crypto/fips140, crypto/tls, net, net/http, testing,\n  and time packages.\n  (boo#1255111)\n\n  CVE-2026-97044 CVE-2026-97047 CVE-2026-97048 CVE-2026-97049 CVE-2026-97053\n\n  * go#82245 cmd/compile: linker panic \"R_USEIFACE ... references type:.eqfunc... which is not a type or itab\" with reflect.TypeFor[T]().Comparable()\n  * go#82297 crypto/cipher: AES GCM assembly can write beyond the end of the tag when using non-standard tag sizes\n  * go#82337 net: UDPConn.WriteMsgUDP reports zero bytes after a successful synchronous send on Windows\n  * go#82362 testing: Fuzz testing with fuzztime flag sometimes fails incorrectly with \"context deadline exceeded\"\n  * go#82551 net: Resolver.LookupNetIP strips IPv6 zone from resolved addresses\n  * go#82702 internal/fuzz,cmd/go: fuzz coordinator quickly runs out of address space on linux/386\n  * go#82721 cmd/compile/internal/amd64: TestGoAMD64v1 test failures (on some machines)\n  * go#82783 runtime/race: race detected inside a channel timer's sendTime crashes the process with SIGSEGV instead of reporting\n  * go#82837 cmd/compile: amd64/386 miscompile (comparison sharing flags with an SBB carry mask reads them clobbered)\n  * go#82885 html/template: document safe JavaScript template interpolation\n  * go#83033 go#82374 boo#1294023 security: fix CVE-2026-97044 net/http: excessive CPU consumption in IDNA processing\n  * go#83135 cmd/go: go1.27.4 rejects Rust static libraries in #cgo LDFLAGS\n  * go#83157 time: ZoneBounds returns an end before the instant in leap years served by the TZ footer rule\n  * go#83182 lib/fips140: fix ML-KEM CAST and re-seal v1.26.0\n  * go#83345 go#82948 boo#1294024 security: fix CVE-2026-97047 net/http/httputil: excessive CPU usage in ReverseProxy when forwarding many trailers\n  * go#83382 go#83349 boo#1294028 security: fix CVE-2026-97053 net/http: HTTPS proxy HTTP/2 connection pooled under target authority\n  * go#83422 cmd/compile: phiopt special case rewrites a loop-carried bool Phi into the entry branch condition (wrong code)\n  * go#83642 cmd/go: support ML-DSA signatures for SumDB notes\n  * go#83644 crypto/tls: add GODEBUGs for configuring KEX and Auth\n  * go#83646 crypto/tls: harden key shares and ordering\n  * go#83813 go#83243 boo#1294025 security: fix CVE-2026-97048 net/http, net/http/httputil, mime/multipart: excessive allocations in media type parsing\n  * go#83815 go#83244 boo#1294026 security: fix CVE-2026-97049 mime/multipart: small field names can pin large Content-Disposition headers in memory\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-SLES-16.1-249",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_25779-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:25779-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202625779-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:25779-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202625779-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1255111",
+        "url": "https://bugzilla.suse.com/1255111"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1294023",
+        "url": "https://bugzilla.suse.com/1294023"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1294024",
+        "url": "https://bugzilla.suse.com/1294024"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1294025",
+        "url": "https://bugzilla.suse.com/1294025"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1294026",
+        "url": "https://bugzilla.suse.com/1294026"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1294028",
+        "url": "https://bugzilla.suse.com/1294028"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-97044 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-97044/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-97047 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-97047/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-97048 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-97048/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-97049 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-97049/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-97053 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-97053/"
+      }
+    ],
+    "title": "Security update for go1.26",
+    "tracking": {
+      "current_release_date": "2026-12-25T10:06:51Z",
+      "generator": {
+        "date": "2026-12-10T09:06:25Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:25779-1",
+      "initial_release_date": "2026-12-10T09:06:25Z",
+      "revision_history": [
+        {
+          "date": "2026-12-10T09:06:25Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-25T10:06:51Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "go1.26-0:1.26.12-160100.1.1.aarch64",
+                "product": {
+                  "name": "go1.26-0:1.26.12-160100.1.1.aarch64",
+                  "product_id": "go1.26-0:1.26.12-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26@1.26.12-160100.1.1?arch=aarch64\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+                "product": {
+                  "name": "go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+                  "product_id": "go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-doc@1.26.12-160100.1.1?arch=aarch64\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-race-0:1.26.12-160100.1.1.aarch64",
+                "product": {
+                  "name": "go1.26-race-0:1.26.12-160100.1.1.aarch64",
+                  "product_id": "go1.26-race-0:1.26.12-160100.1.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-race@1.26.12-160100.1.1?arch=aarch64\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "go1.26-0:1.26.12-160100.1.1.ppc64le",
+                "product": {
+                  "name": "go1.26-0:1.26.12-160100.1.1.ppc64le",
+                  "product_id": "go1.26-0:1.26.12-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26@1.26.12-160100.1.1?arch=ppc64le\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+                "product": {
+                  "name": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+                  "product_id": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-doc@1.26.12-160100.1.1?arch=ppc64le\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+                "product": {
+                  "name": "go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+                  "product_id": "go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-race@1.26.12-160100.1.1?arch=ppc64le\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "ppc64le"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "go1.26-0:1.26.12-160100.1.1.s390x",
+                "product": {
+                  "name": "go1.26-0:1.26.12-160100.1.1.s390x",
+                  "product_id": "go1.26-0:1.26.12-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26@1.26.12-160100.1.1?arch=s390x\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-doc-0:1.26.12-160100.1.1.s390x",
+                "product": {
+                  "name": "go1.26-doc-0:1.26.12-160100.1.1.s390x",
+                  "product_id": "go1.26-doc-0:1.26.12-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-doc@1.26.12-160100.1.1?arch=s390x\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-race-0:1.26.12-160100.1.1.s390x",
+                "product": {
+                  "name": "go1.26-race-0:1.26.12-160100.1.1.s390x",
+                  "product_id": "go1.26-race-0:1.26.12-160100.1.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-race@1.26.12-160100.1.1?arch=s390x\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "go1.26-0:1.26.12-160100.1.1.x86_64",
+                "product": {
+                  "name": "go1.26-0:1.26.12-160100.1.1.x86_64",
+                  "product_id": "go1.26-0:1.26.12-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26@1.26.12-160100.1.1?arch=x86_64\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+                "product": {
+                  "name": "go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+                  "product_id": "go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-doc@1.26.12-160100.1.1?arch=x86_64\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "go1.26-race-0:1.26.12-160100.1.1.x86_64",
+                "product": {
+                  "name": "go1.26-race-0:1.26.12-160100.1.1.x86_64",
+                  "product_id": "go1.26-race-0:1.26.12-160100.1.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:golang:go:1.26.12:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/go1.26-race@1.26.12-160100.1.1?arch=x86_64\u0026upstream=go1.26-0:1.26.12-160100.1.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server 16.1",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server 16.1",
+                  "product_id": "SUSE Linux Enterprise Server 16.1",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:16:16.1:server"
+                  }
+                }
+              },
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Enterprise Server for SAP applications 16.1",
+                "product": {
+                  "name": "SUSE Linux Enterprise Server for SAP applications 16.1",
+                  "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sles:16:16.1:server-sap"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.aarch64 as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.ppc64le as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.s390x as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.x86_64 as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.aarch64 as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.s390x as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.x86_64 as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.aarch64 as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.ppc64le as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.s390x as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.x86_64 as component of SUSE Linux Enterprise Server 16.1",
+          "product_id": "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.aarch64 as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.ppc64le as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.s390x as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-0:1.26.12-160100.1.1.x86_64 as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64"
+        },
+        "product_reference": "go1.26-0:1.26.12-160100.1.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.aarch64 as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.s390x as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-doc-0:1.26.12-160100.1.1.x86_64 as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64"
+        },
+        "product_reference": "go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.aarch64 as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.ppc64le as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.s390x as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "go1.26-race-0:1.26.12-160100.1.1.x86_64 as component of SUSE Linux Enterprise Server for SAP applications 16.1",
+          "product_id": "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        },
+        "product_reference": "go1.26-race-0:1.26.12-160100.1.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Enterprise Server for SAP applications 16.1"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-97044",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-97044"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-97044",
+          "url": "https://www.suse.com/security/cve/CVE-2026-97044"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1294023 for CVE-2026-97044",
+          "url": "https://bugzilla.suse.com/1294023"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-10T09:06:25Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-97044"
+    },
+    {
+      "cve": "CVE-2026-97047",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-97047"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-97047",
+          "url": "https://www.suse.com/security/cve/CVE-2026-97047"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1294024 for CVE-2026-97047",
+          "url": "https://bugzilla.suse.com/1294024"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-10T09:06:25Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-97047"
+    },
+    {
+      "cve": "CVE-2026-97048",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-97048"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-97048",
+          "url": "https://www.suse.com/security/cve/CVE-2026-97048"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1294025 for CVE-2026-97048",
+          "url": "https://bugzilla.suse.com/1294025"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-10T09:06:25Z",
+          "details": "important"
+        }
+      ],
+      "title": "CVE-2026-97048"
+    },
+    {
+      "cve": "CVE-2026-97049",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-97049"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-97049",
+          "url": "https://www.suse.com/security/cve/CVE-2026-97049"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1294026 for CVE-2026-97049",
+          "url": "https://bugzilla.suse.com/1294026"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-10T09:06:25Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-97049"
+    },
+    {
+      "cve": "CVE-2026-97053",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-97053"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+          "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-97053",
+          "url": "https://www.suse.com/security/cve/CVE-2026-97053"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1294028 for CVE-2026-97053",
+          "url": "https://bugzilla.suse.com/1294028"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 3.7,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-doc-0:1.26.12-160100.1.1.x86_64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.aarch64",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.ppc64le",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.s390x",
+            "SUSE Linux Enterprise Server for SAP applications 16.1:go1.26-race-0:1.26.12-160100.1.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-10T09:06:25Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-97053"
+    }
+  ]
+}

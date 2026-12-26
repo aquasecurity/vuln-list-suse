@@ -1,0 +1,1440 @@
+{
+  "document": {
+    "aggregate_severity": {
+      "namespace": "https://www.suse.com/support/security/rating/",
+      "text": "moderate"
+    },
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "distribution": {
+      "text": "Copyright 2024 SUSE LLC. All rights reserved.",
+      "tlp": {
+        "label": "WHITE",
+        "url": "https://www.first.org/tlp/"
+      }
+    },
+    "lang": "en",
+    "notes": [
+      {
+        "category": "summary",
+        "text": "Security update for openssh",
+        "title": "Title of the patch"
+      },
+      {
+        "category": "description",
+        "text": "This update for openssh fixes the following issues:\n\n- CVE-2026-35387: misinterpretation of `PubkeyAcceptedAlgorithms`/`HostbasedAcceptedAlgorithms` results in use of\n  unintended ECDSA algorithms (bsc#1261429).\n- CVE-2026-106552: sftp: servers can trigger directory traversal and arbitrary file writes during a recursive copy\n  operation (bsc#1284688).\n- CVE-2026-106583: ssh: `$` or `\\` characters can occur in a command-line username, leading to injection (bsc#1284695).\n- CVE-2026-106584: `ssh-keygen`: certificates can have incorrect expiration times because of Daylight Saving\n  mishandling (bsc#1284702).\n- CVE-2026-106585: `sshd`, `ssh`:  no check for whether the maximum packet length is exceeded during decompression of\n  highly compressed data (bsc#1284705).\n- CVE-2026-106586: `sshd`: the restrict keyword was supposed to be applicable to tunnel forwarding but was not\n  (bsc#1284708).\n- CVE-2026-106587: `sshd`: value `none` for a configuration option is sometimes interpreted as a filename instead as\n  the disablement of a feature (bsc#1284724).\n\nChanges for openssh:\n\n- List the mlkem768x25519-sha256 algorithm in the man pages (bsc#1290252).\n- Backporting support for the mlkem768nistp256-sha256 algorithm from upstream (jsc#PED-17037).\n- Add new algorithm to the default list of proposals (jsc#PED-17037).\n- Install `*-permit-root-login.conf` with 600 permissions instead of 644 (bsc#1285690).\n- Fix patch which added mlkem768x25519-sha256 to KEX_SERVER_KEX incorrectly and removed diffie-hellman-group14-sha1\n  (bsc#1272854).\n- Add patches to backport support for the kex mlkemx25519 cipher from upstream (jsc#PED-16473).\n",
+        "title": "Description of the patch"
+      },
+      {
+        "category": "details",
+        "text": "SUSE-SLE-Micro-6.0-1003",
+        "title": "Patchnames"
+      },
+      {
+        "category": "legal_disclaimer",
+        "text": "CSAF 2.0 data is provided by SUSE under the Creative Commons License 4.0 with Attribution (CC-BY-4.0).",
+        "title": "Terms of use"
+      }
+    ],
+    "publisher": {
+      "category": "vendor",
+      "contact_details": "https://www.suse.com/support/security/contact/",
+      "name": "SUSE Product Security Team",
+      "namespace": "https://www.suse.com/"
+    },
+    "references": [
+      {
+        "category": "external",
+        "summary": "SUSE ratings",
+        "url": "https://www.suse.com/support/security/rating/"
+      },
+      {
+        "category": "self",
+        "summary": "URL of this CSAF notice",
+        "url": "https://ftp.suse.com/pub/projects/security/csaf/2026/suse-su-2026_25462-1.json"
+      },
+      {
+        "category": "self",
+        "summary": "URL for SUSE-SU-2026:25462-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202625462-1/"
+      },
+      {
+        "category": "self",
+        "summary": "E-Mail link for SUSE-SU-2026:25462-1",
+        "url": "https://www.suse.com/support/update/announcement/2026/suse-su-202625462-1/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1261429",
+        "url": "https://bugzilla.suse.com/1261429"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1272854",
+        "url": "https://bugzilla.suse.com/1272854"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284688",
+        "url": "https://bugzilla.suse.com/1284688"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284695",
+        "url": "https://bugzilla.suse.com/1284695"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284702",
+        "url": "https://bugzilla.suse.com/1284702"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284705",
+        "url": "https://bugzilla.suse.com/1284705"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284708",
+        "url": "https://bugzilla.suse.com/1284708"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1284724",
+        "url": "https://bugzilla.suse.com/1284724"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1285690",
+        "url": "https://bugzilla.suse.com/1285690"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE Bug 1290252",
+        "url": "https://bugzilla.suse.com/1290252"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-106552 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-106552/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-106583 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-106583/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-106584 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-106584/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-106585 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-106585/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-106586 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-106586/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-106587 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-106587/"
+      },
+      {
+        "category": "self",
+        "summary": "SUSE CVE CVE-2026-35387 page",
+        "url": "https://www.suse.com/security/cve/CVE-2026-35387/"
+      }
+    ],
+    "title": "Security update for openssh",
+    "tracking": {
+      "current_release_date": "2026-12-25T10:05:36Z",
+      "generator": {
+        "date": "2026-12-09T15:27:55Z",
+        "engine": {
+          "name": "cve-database.git:bin/generate-csaf.pl",
+          "version": "1"
+        }
+      },
+      "id": "SUSE-SU-2026:25462-1",
+      "initial_release_date": "2026-12-09T15:27:55Z",
+      "revision_history": [
+        {
+          "date": "2026-12-09T15:27:55Z",
+          "number": "1",
+          "summary": "Current version"
+        },
+        {
+          "date": "2026-12-25T10:05:36Z",
+          "number": "2",
+          "summary": "unknown changes"
+        }
+      ],
+      "status": "final",
+      "version": "2"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "branches": [
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openssh-0:9.6p1-159998.3.1.aarch64",
+                "product": {
+                  "name": "openssh-0:9.6p1-159998.3.1.aarch64",
+                  "product_id": "openssh-0:9.6p1-159998.3.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh@9.6p1-159998.3.1?arch=aarch64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-clients-0:9.6p1-159998.3.1.aarch64",
+                "product": {
+                  "name": "openssh-clients-0:9.6p1-159998.3.1.aarch64",
+                  "product_id": "openssh-clients-0:9.6p1-159998.3.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-clients@9.6p1-159998.3.1?arch=aarch64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-common-0:9.6p1-159998.3.1.aarch64",
+                "product": {
+                  "name": "openssh-common-0:9.6p1-159998.3.1.aarch64",
+                  "product_id": "openssh-common-0:9.6p1-159998.3.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-common@9.6p1-159998.3.1?arch=aarch64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-fips-0:9.6p1-159998.3.1.aarch64",
+                "product": {
+                  "name": "openssh-fips-0:9.6p1-159998.3.1.aarch64",
+                  "product_id": "openssh-fips-0:9.6p1-159998.3.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-fips@9.6p1-159998.3.1?arch=aarch64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-server-0:9.6p1-159998.3.1.aarch64",
+                "product": {
+                  "name": "openssh-server-0:9.6p1-159998.3.1.aarch64",
+                  "product_id": "openssh-server-0:9.6p1-159998.3.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-server@9.6p1-159998.3.1?arch=aarch64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+                "product": {
+                  "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+                  "product_id": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-server-config-rootlogin@9.6p1-159998.3.1?arch=aarch64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "aarch64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openssh-0:9.6p1-159998.3.1.s390x",
+                "product": {
+                  "name": "openssh-0:9.6p1-159998.3.1.s390x",
+                  "product_id": "openssh-0:9.6p1-159998.3.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh@9.6p1-159998.3.1?arch=s390x\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-clients-0:9.6p1-159998.3.1.s390x",
+                "product": {
+                  "name": "openssh-clients-0:9.6p1-159998.3.1.s390x",
+                  "product_id": "openssh-clients-0:9.6p1-159998.3.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-clients@9.6p1-159998.3.1?arch=s390x\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-common-0:9.6p1-159998.3.1.s390x",
+                "product": {
+                  "name": "openssh-common-0:9.6p1-159998.3.1.s390x",
+                  "product_id": "openssh-common-0:9.6p1-159998.3.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-common@9.6p1-159998.3.1?arch=s390x\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-fips-0:9.6p1-159998.3.1.s390x",
+                "product": {
+                  "name": "openssh-fips-0:9.6p1-159998.3.1.s390x",
+                  "product_id": "openssh-fips-0:9.6p1-159998.3.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-fips@9.6p1-159998.3.1?arch=s390x\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-server-0:9.6p1-159998.3.1.s390x",
+                "product": {
+                  "name": "openssh-server-0:9.6p1-159998.3.1.s390x",
+                  "product_id": "openssh-server-0:9.6p1-159998.3.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-server@9.6p1-159998.3.1?arch=s390x\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+                "product": {
+                  "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+                  "product_id": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-server-config-rootlogin@9.6p1-159998.3.1?arch=s390x\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "s390x"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "openssh-0:9.6p1-159998.3.1.x86_64",
+                "product": {
+                  "name": "openssh-0:9.6p1-159998.3.1.x86_64",
+                  "product_id": "openssh-0:9.6p1-159998.3.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh@9.6p1-159998.3.1?arch=x86_64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-clients-0:9.6p1-159998.3.1.x86_64",
+                "product": {
+                  "name": "openssh-clients-0:9.6p1-159998.3.1.x86_64",
+                  "product_id": "openssh-clients-0:9.6p1-159998.3.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-clients@9.6p1-159998.3.1?arch=x86_64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-common-0:9.6p1-159998.3.1.x86_64",
+                "product": {
+                  "name": "openssh-common-0:9.6p1-159998.3.1.x86_64",
+                  "product_id": "openssh-common-0:9.6p1-159998.3.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-common@9.6p1-159998.3.1?arch=x86_64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-fips-0:9.6p1-159998.3.1.x86_64",
+                "product": {
+                  "name": "openssh-fips-0:9.6p1-159998.3.1.x86_64",
+                  "product_id": "openssh-fips-0:9.6p1-159998.3.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-fips@9.6p1-159998.3.1?arch=x86_64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-server-0:9.6p1-159998.3.1.x86_64",
+                "product": {
+                  "name": "openssh-server-0:9.6p1-159998.3.1.x86_64",
+                  "product_id": "openssh-server-0:9.6p1-159998.3.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-server@9.6p1-159998.3.1?arch=x86_64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64",
+                "product": {
+                  "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64",
+                  "product_id": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64",
+                  "product_identification_helper": {
+                    "cpe": "cpe:2.3:a:openbsd:openssh:9.6p1:*:*:*:*:*:*:*",
+                    "purl": "pkg:rpm/suse/openssh-server-config-rootlogin@9.6p1-159998.3.1?arch=x86_64\u0026upstream=openssh-0:9.6p1-159998.3.1.src.rpm"
+                  }
+                }
+              }
+            ],
+            "category": "architecture",
+            "name": "x86_64"
+          },
+          {
+            "branches": [
+              {
+                "category": "product_name",
+                "name": "SUSE Linux Micro 6.0",
+                "product": {
+                  "name": "SUSE Linux Micro 6.0",
+                  "product_id": "SUSE Linux Micro 6.0",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:suse:sl-micro:6.0"
+                  }
+                }
+              }
+            ],
+            "category": "product_family",
+            "name": "SUSE Linux Enterprise"
+          }
+        ],
+        "category": "vendor",
+        "name": "SUSE"
+      }
+    ],
+    "relationships": [
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-0:9.6p1-159998.3.1.aarch64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64"
+        },
+        "product_reference": "openssh-0:9.6p1-159998.3.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-0:9.6p1-159998.3.1.s390x as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x"
+        },
+        "product_reference": "openssh-0:9.6p1-159998.3.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-0:9.6p1-159998.3.1.x86_64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64"
+        },
+        "product_reference": "openssh-0:9.6p1-159998.3.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-clients-0:9.6p1-159998.3.1.aarch64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64"
+        },
+        "product_reference": "openssh-clients-0:9.6p1-159998.3.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-clients-0:9.6p1-159998.3.1.s390x as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x"
+        },
+        "product_reference": "openssh-clients-0:9.6p1-159998.3.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-clients-0:9.6p1-159998.3.1.x86_64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64"
+        },
+        "product_reference": "openssh-clients-0:9.6p1-159998.3.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-common-0:9.6p1-159998.3.1.aarch64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64"
+        },
+        "product_reference": "openssh-common-0:9.6p1-159998.3.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-common-0:9.6p1-159998.3.1.s390x as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x"
+        },
+        "product_reference": "openssh-common-0:9.6p1-159998.3.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-common-0:9.6p1-159998.3.1.x86_64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64"
+        },
+        "product_reference": "openssh-common-0:9.6p1-159998.3.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-fips-0:9.6p1-159998.3.1.aarch64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64"
+        },
+        "product_reference": "openssh-fips-0:9.6p1-159998.3.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-fips-0:9.6p1-159998.3.1.s390x as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x"
+        },
+        "product_reference": "openssh-fips-0:9.6p1-159998.3.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-fips-0:9.6p1-159998.3.1.x86_64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64"
+        },
+        "product_reference": "openssh-fips-0:9.6p1-159998.3.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-server-0:9.6p1-159998.3.1.aarch64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64"
+        },
+        "product_reference": "openssh-server-0:9.6p1-159998.3.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-server-0:9.6p1-159998.3.1.s390x as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x"
+        },
+        "product_reference": "openssh-server-0:9.6p1-159998.3.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-server-0:9.6p1-159998.3.1.x86_64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64"
+        },
+        "product_reference": "openssh-server-0:9.6p1-159998.3.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64"
+        },
+        "product_reference": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x"
+        },
+        "product_reference": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      },
+      {
+        "category": "default_component_of",
+        "full_product_name": {
+          "name": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64 as component of SUSE Linux Micro 6.0",
+          "product_id": "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        },
+        "product_reference": "openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64",
+        "relates_to_product_reference": "SUSE Linux Micro 6.0"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2026-106552",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-106552"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "In sftp in OpenSSH before 10.6, a server can trigger directory traversal (causing files to be written to unintended locations) during a recursive copy operation.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-106552",
+          "url": "https://www.suse.com/security/cve/CVE-2026-106552"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284688 for CVE-2026-106552",
+          "url": "https://bugzilla.suse.com/1284688"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1297381 for CVE-2026-106552",
+          "url": "https://bugzilla.suse.com/1297381"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 4.2,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-106552"
+    },
+    {
+      "cve": "CVE-2026-106583",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-106583"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "In ssh in OpenSSH before 10.6, a $ or \\ character can occur in a command-line username, leading to injection.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-106583",
+          "url": "https://www.suse.com/security/cve/CVE-2026-106583"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284695 for CVE-2026-106583",
+          "url": "https://bugzilla.suse.com/1284695"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1297381 for CVE-2026-106583",
+          "url": "https://bugzilla.suse.com/1297381"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 6.7,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-106583"
+    },
+    {
+      "cve": "CVE-2026-106584",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-106584"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "In ssh-keygen in OpenSSH before 10.6, certificates could have incorrect expiration times because of Daylight Saving mishandling. There can be a slightly more severe effect on users in certain Antarctic locations.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-106584",
+          "url": "https://www.suse.com/security/cve/CVE-2026-106584"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284702 for CVE-2026-106584",
+          "url": "https://bugzilla.suse.com/1284702"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1295827 for CVE-2026-106584",
+          "url": "https://bugzilla.suse.com/1295827"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 2.9,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "low"
+        }
+      ],
+      "title": "CVE-2026-106584"
+    },
+    {
+      "cve": "CVE-2026-106585",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-106585"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "In sshd and ssh in OpenSSH before 10.6, there is no check for whether the maximum packet length is exceeded during decompression of highly compressed data.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-106585",
+          "url": "https://www.suse.com/security/cve/CVE-2026-106585"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284705 for CVE-2026-106585",
+          "url": "https://bugzilla.suse.com/1284705"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1297381 for CVE-2026-106585",
+          "url": "https://bugzilla.suse.com/1297381"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 6.5,
+            "baseSeverity": "MEDIUM",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "moderate"
+        }
+      ],
+      "title": "CVE-2026-106585"
+    },
+    {
+      "cve": "CVE-2026-106586",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-106586"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "In sshd in OpenSSH before 10.6, the restrict keyword (in authorized_keys) was supposed to be applicable to tunnel forwarding but was not, a different vulnerability than CVE-2026-73283.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-106586",
+          "url": "https://www.suse.com/security/cve/CVE-2026-106586"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284708 for CVE-2026-106586",
+          "url": "https://bugzilla.suse.com/1284708"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 2.5,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "low"
+        }
+      ],
+      "title": "CVE-2026-106586"
+    },
+    {
+      "cve": "CVE-2026-106587",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-106587"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "In sshd in OpenSSH before 10.6, the value \"none\" for a configuration option is sometimes interpreted as a filename but was intended to mean that a feature is disabled.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-106587",
+          "url": "https://www.suse.com/security/cve/CVE-2026-106587"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1284724 for CVE-2026-106587",
+          "url": "https://bugzilla.suse.com/1284724"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 2.5,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "low"
+        }
+      ],
+      "title": "CVE-2026-106587"
+    },
+    {
+      "cve": "CVE-2026-35387",
+      "ids": [
+        {
+          "system_name": "SUSE CVE Page",
+          "text": "https://www.suse.com/security/cve/CVE-2026-35387"
+        }
+      ],
+      "notes": [
+        {
+          "category": "general",
+          "text": "OpenSSH before 10.3 can use unintended ECDSA algorithms. Listing of any ECDSA algorithm in PubkeyAcceptedAlgorithms or HostbasedAcceptedAlgorithms is misinterpreted to mean all ECDSA algorithms.",
+          "title": "CVE description"
+        }
+      ],
+      "product_status": {
+        "recommended": [
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+          "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+        ]
+      },
+      "references": [
+        {
+          "category": "external",
+          "summary": "CVE-2026-35387",
+          "url": "https://www.suse.com/security/cve/CVE-2026-35387"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1261428 for CVE-2026-35387",
+          "url": "https://bugzilla.suse.com/1261428"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1261429 for CVE-2026-35387",
+          "url": "https://bugzilla.suse.com/1261429"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1267252 for CVE-2026-35387",
+          "url": "https://bugzilla.suse.com/1267252"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1267253 for CVE-2026-35387",
+          "url": "https://bugzilla.suse.com/1267253"
+        }
+      ],
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "To install this SUSE Security Update use the SUSE recommended installation methods like YaST online_update or \"zypper patch\".\n",
+          "product_ids": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "scores": [
+        {
+          "cvss_v3": {
+            "baseScore": 3.1,
+            "baseSeverity": "LOW",
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "version": "3.1"
+          },
+          "products": [
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-clients-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-common-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-fips-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-0:9.6p1-159998.3.1.x86_64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.aarch64",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.s390x",
+            "SUSE Linux Micro 6.0:openssh-server-config-rootlogin-0:9.6p1-159998.3.1.x86_64"
+          ]
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "date": "2026-12-09T15:27:55Z",
+          "details": "low"
+        }
+      ],
+      "title": "CVE-2026-35387"
+    }
+  ]
+}
