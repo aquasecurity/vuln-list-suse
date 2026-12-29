@@ -61,7 +61,7 @@
     ],
     "title": "perl-SQL-Abstract-2.000004-1.1 on GA media",
     "tracking": {
-      "current_release_date": "2026-12-26T10:45:40Z",
+      "current_release_date": "2026-12-29T10:05:55Z",
       "generator": {
         "date": "2026-12-25T00:00:00Z",
         "engine": {
@@ -81,10 +81,15 @@
           "date": "2026-12-26T10:45:40Z",
           "number": "2",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-29T10:05:55Z",
+          "number": "3",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "2"
+      "version": "3"
     }
   },
   "product_tree": {
@@ -232,7 +237,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "SQL::Abstract versions from 1.69 before 2.000004 for Perl allow SQL injection via a hashref column value in insert and update.\n\nA hashref column value is expanded as an SQL expression instead of being bound. Its keys are read as operators, and both the keys and their arguments can end up in the SQL text. A decoded JSON object such as `{\"-literal\":[\"(SELECT ...)\"]}` or `{\"-and\":[\"is_admin = 1\",2]}` is such a value.\n\nHashref and arrayref column values in the rowvalues rows of SQL::Abstract::Plugin::ExtraClauses, and in the -values rows of insert, are expanded the same way, as are a rowvalues row that is itself a hashref and a -op key in the hash passed to update().\n\nupdate() with a hashref column value is affected from version 1.69. insert(), the rowvalues rows and the -op key are affected from version 1.90_01.\n\nAn attacker who controls a column value, for example in a JSON request body, can copy data from other tables into the row, or set other columns in an update.",
           "title": "CVE description"
         }
       ],
@@ -249,6 +254,11 @@
           "category": "external",
           "summary": "CVE-2026-159183",
           "url": "https://www.suse.com/security/cve/CVE-2026-159183"
+        },
+        {
+          "category": "external",
+          "summary": "SUSE Bug 1289745 for CVE-2026-159183",
+          "url": "https://bugzilla.suse.com/1289745"
         }
       ],
       "remediations": [
@@ -267,7 +277,7 @@
         {
           "category": "impact",
           "date": "2026-12-25T00:00:00Z",
-          "details": "moderate"
+          "details": "critical"
         }
       ],
       "title": "CVE-2026-159183"

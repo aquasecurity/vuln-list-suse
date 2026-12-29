@@ -146,7 +146,7 @@
     ],
     "title": "php8-8.5.13-1.1 on GA media",
     "tracking": {
-      "current_release_date": "2026-12-09T10:38:55Z",
+      "current_release_date": "2026-12-28T10:09:12Z",
       "generator": {
         "date": "2026-11-19T00:00:00Z",
         "engine": {
@@ -186,10 +186,15 @@
           "date": "2026-12-09T10:38:55Z",
           "number": "6",
           "summary": "unknown changes"
+        },
+        {
+          "date": "2026-12-28T10:09:12Z",
+          "number": "7",
+          "summary": "unknown changes"
         }
       ],
       "status": "final",
-      "version": "6"
+      "version": "7"
     }
   },
   "product_tree": {
@@ -14943,7 +14948,7 @@
       "notes": [
         {
           "category": "general",
-          "text": "unknown",
+          "text": "uriparser before 1.0.3 does not protect ComposeQueryEngine from integer overflow. It contains a signed integer overflow in the query composition required-size calculation path. The public API uriComposeQueryCharsRequiredExA() calls the internal query composition engine, which accumulates the required output character count in a signed int. With sufficiently large query item ranges, the aggregate count can overflow. In the validated case, the API returned success while writing a negative required-size value. A downstream consumer that trusts this value for allocation, bounds checking, casting, or output preparation may make unsafe decisions. The demonstrated impact is API contract corruption; direct code execution in uriparser itself has not been claimed.",
           "title": "CVE description"
         }
       ],
